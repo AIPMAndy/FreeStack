@@ -1,0 +1,6 @@
+export { CtaBlock } from './cta'
+export { FaqBlock } from './faq'
+export { FeaturesBlock } from './features'
+export { HeroBlock } from './hero'
+export { PricingBlock } from './pricing'
+export { WorkflowBlock } from './workflow'

@@ -1,0 +1,26 @@
+{
+  "officialDemo": false,
+  "officialLaunchLink": false,
+  "testProtection": false,
+  "publicAgentGuide": false,
+  "seo": {
+    "siteName": "Launch Studio",
+    "title": "Launch Studio",
+    "description": "Turn a short product description into a poster, narrated 15-second film, and shareable launch kit.",
+    "siteUrl": "",
+    "ogImage": "/sample/poster.jpg",
+    "twitterCard": "summary_large_image"
+  },
+  "analytics": {
+    "enabled": false,
+    "domain": "",
+    "siteKey": "",
+    "cookieless": true
+  },
+  "media": {
+    "outputHosts": [
+      "files.evolink.ai",
+      "cdn.evolink.ai"
+    ]
+  }
+}

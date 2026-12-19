@@ -1,0 +1,19 @@
+name: Documentation Improvement · 文档改进
+description: Report unclear, outdated, or missing docs · 反馈文档不清、过时或缺失内容
+title: "[Docs]: "
+labels: ["documentation"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Document Path or URL · 文档路径或链接
+      placeholder: "START.md / docs/INSTALLATION.zh-CN.md / docs/CONFIGURATION.md"
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What should be improved? · 改进建议
+      description: Explain what was confusing or missing and how we can make it clearer for humans or coding agents · 说明哪里不够清晰或有遗漏
+    validations:
+      required: true

@@ -1,0 +1,47 @@
+name: Bug Report · 缺陷报告
+description: Report a reproducible bug in FreeStack · 报告可复现的程序或文档缺陷
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do **not** include real API keys, webhook secrets, or customer PII.
+        请**切勿**在此粘贴真实 API Key、Webhook 密钥或用户隐私数据。安全漏洞请通过 GitHub 私密漏洞报告提交：`https://github.com/AIPMAndy/FreeStack/security/advisories/new`。
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened? · 问题描述
+      description: Concise description of the bug and expected behavior · 简述遇到的现象与预期结果
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area · 受影响模块
+      options:
+        - Generator CLI (`scripts/create.mjs`)
+        - Core Template & Cloudflare `cf` CLI
+        - Media & Cloudflare Containers (`media`)
+        - Agent Sandbox & Containers (`sandbox`)
+        - Commerce, Accounts & Payments (`commerce`)
+        - Marketing Shell (`marketing`)
+        - A7s Analytics & Local CMO (`a7s` / `growth`)
+        - Documentation (`START.md` / `docs/`)
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment · 运行环境
+      description: OS, Node version (24 LTS+), pnpm version, and coding agent (Codex / Orca / Claude Code / Antigravity / Manual CLI)
+      placeholder: "macOS 15, Node 24.18.0, pnpm 10.34.5, Codex / Orca"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction Steps & Sanitized Logs · 复现步骤与脱敏日志
+      description: Exact commands (`--plan`, `--modules`, `--add`, etc.) and sanitized error output
+    validations:
+      required: true

@@ -1,0 +1,77 @@
+{
+  "name": "launch-assistant",
+  "private": true,
+  "version": "1.3.0",
+  "license": "MIT",
+  "author": "AIPMAndy",
+  "homepage": "https://github.com/AIPMAndy/FreeStack",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AIPMAndy/FreeStack.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AIPMAndy/FreeStack/issues"
+  },
+  "type": "module",
+  "packageManager": "pnpm@10.34.5",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "preview": "vite preview",
+    "lint": "biome check .",
+    "typecheck": "node scripts/generate-routes.mjs && tsc --noEmit",
+    "test": "node scripts/test.mjs",
+    "test:core": "node --import ./tests/media/ts-resolution.mjs --test ./tests/media/runtime-hardening.mjs",
+    "test:media": "node --import ./tests/media/ts-resolution.mjs --test ./tests/media/contracts.mjs ./tests/media/owner-contracts.mjs ./tests/media/runtime-hardening.mjs",
+    "test:e2e": "playwright test",
+    "test:e2e:commerce": "playwright test -c playwright.commerce.config.ts",
+    "test:e2e:commerce:mock": "playwright test -c playwright.commerce.config.ts --project=mock-contract",
+    "test:e2e:commerce:sandbox": "playwright test -c playwright.commerce.config.ts --project=sandbox-stripe --project=sandbox-dodo --project=sandbox-waffo",
+    "test:e2e:commerce:cleanup": "node tests/e2e-commerce/sandbox-cleanup.mjs",
+    "budget:check": "node scripts/bundle-budget.mjs",
+    "deploy:check": "node scripts/deploy.mjs --dry-run",
+    "deploy": "node scripts/deploy.mjs",
+    "design:use": "node scripts/design.mjs use",
+    "design:compile": "node scripts/design.mjs compile",
+    "db:pull-local": "node scripts/db-pull-local.mjs",
+    "media:owner": "node media/owner-setup.mjs"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.9.0",
+    "@tanstack/react-query": "5.108.8",
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-start": "1.170.1",
+    "@tanstack/react-table": "9.3.1",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "1.94.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "sonner": "2.0.8",
+    "tailwind-merge": "3.7.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@cloudflare/vite-plugin": "2.0.3",
+    "@playwright/test": "1.62.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@tanstack/router-generator": "1.169.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "cf": "1.0.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "~5.9.0",
+    "vite": "8.4.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
+  }
+}

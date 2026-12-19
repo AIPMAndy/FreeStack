@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, Unit Tests, Build & Cloudflare Dry-Run
+    runs-on: ubuntu-latest
+    env:
+      CF_SEND_TELEMETRY: 'false'
+      CLOUDFLARE_CF_FETCH_ENABLED: 'false'
+      STARTER_COMMERCE_ACTIVE: 'false'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint with Biome
+        run: pnpm run lint
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Core runtime unit tests
+        run: pnpm run test:core
+
+      - name: Optional module unit tests
+        run: |
+          if [ -f src/features/installed/media.ts ]; then pnpm run test:media; fi
+          if [ -f src/commerce/entry.ts ]; then pnpm run test:commerce; fi
+
+      - name: Build Cloudflare Worker bundle
+        run: pnpm run build
+
+      - name: Verify server and client bundle budgets
+        run: pnpm run budget:check
+
+      - name: Test the built marketing site
+        if: hashFiles('src/features/installed/marketing.ts') != ''
+        env:
+          STARTER_REQUIRE_MARKETING_SSR: 'true'
+        run: pnpm run test:marketing
+
+      - name: Cloudflare deployment dry-run check
+        run: |
+          # Only the dry run needs the test bindings. It allocates a temporary D1 ID locally.
+          account_admin=$(node -p "const admin = require('./site.config.json').analyticsAdmin; admin?.enabled === true && admin.auth === 'account'")
+          if [ "$account_admin" = true ]; then
+            export STARTER_COMMERCE_ACTIVE=true
+            export STARTER_COMMERCE_MODE=test
+            # Leave explicit origins intact so deploy:check can reject mismatched callbacks.
+            if [ -z "${STARTER_COMMERCE_ORIGIN+x}" ]; then
+              origin=$(node -p '
+                const { media } = require("./site.config.json")
+                const needsCallback = media?.enabled && !media.ownerMode &&
+                  Object.keys(media.units ?? {}).some(key => key !== "agent-api")
+                needsCallback ? (media.callbackOrigin ?? "") : `https://${require("./starter.json").name}.example.workers.dev`
+              ')
+              export STARTER_COMMERCE_ORIGIN="$origin"
+            fi
+          fi
+          pnpm run deploy:check

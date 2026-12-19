@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: FreeStack Repository · 项目仓库
+    url: https://github.com/AIPMAndy/FreeStack
+    about: Source code, issues, and release notes · 源码、Issue 与发布记录
+  - name: Agent Build Guide (/start.md) · Agent 建站总指南
+    url: https://raw.githubusercontent.com/AIPMAndy/FreeStack/main/START.md
+    about: Canonical guide for Codex, Orca, Claude Code, and Antigravity · 给编程 Agent 的权威建站总指南
+  - name: A7s Analytics · 增长分析
+    url: https://a7s.ai
+    about: Privacy-first product analytics and growth measurement · 隐私优先的产品增长分析

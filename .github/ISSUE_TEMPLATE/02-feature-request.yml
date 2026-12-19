@@ -1,0 +1,29 @@
+name: Feature Request · 功能建议 / 许愿
+description: Suggest a new module, workflow, or capability · 提出新模块、工作流或产品能力许愿
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Product Goal · 想解决的问题或目标场景
+      description: Who is this for and what job does it solve? · 目标用户是谁、想解决什么具体痛点？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution · 期望方案
+      description: Describe the ideal CLI flag, module behavior, or Cloudflare-native workflow · 描述你期待的交互、CLI 参数或 Cloudflare 原生能力
+    validations:
+      required: true
+  - type: checkboxes
+    id: agent
+    attributes:
+      label: Coding Agent Used · 你常用的编程 Agent
+      options:
+        - label: Codex
+        - label: Orca
+        - label: Claude Code
+        - label: Antigravity
+        - label: Manual CLI / Other

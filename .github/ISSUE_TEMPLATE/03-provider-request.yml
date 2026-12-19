@@ -1,0 +1,30 @@
+name: Provider Integration Request · 新增模型 / 支付 / 邮件服务商
+description: Request a new AI model, payment gateway, or mail provider adapter · 申请接入新的 AI 模型、支付渠道或邮件服务商
+title: "[Provider]: "
+labels: ["provider"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Provider Category · 服务商类别
+      options:
+        - AI Text / LLM (`ProviderRegistry`)
+        - AI Image / Video / TTS (`ProviderRegistry`)
+        - Payment Gateway (`registerPaymentProvider`)
+        - Transactional Email (`MailProvider`)
+    validations:
+      required: true
+  - type: input
+    id: provider_name
+    attributes:
+      label: Provider Name & Official Docs URL · 服务商名称与官方 API 文档链接
+      placeholder: "Example Provider — https://docs.example.com"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Auth, Webhooks & Compatibility Notes · 鉴权方式、Webhook 验签与兼容性说明
+      description: Does it support standard Web Crypto APIs on Cloudflare Workers? What billing/media modes should it support?
+    validations:
+      required: true

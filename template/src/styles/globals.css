@@ -1,0 +1,154 @@
+/* FreeStack · Apple HIG Global Base Layer (Layered so Tailwind v4 utilities always win) */
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
+
+  :root {
+    color: var(--foreground);
+    background: var(--background);
+    font-family: var(--font-sans-stack);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body, h1, h2, h3, p {
+    margin: 0;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    overflow-x: clip;
+  }
+
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button, summary, select {
+    cursor: pointer;
+  }
+
+  button {
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+
+  button:disabled {
+    cursor: default;
+    opacity: 0.48;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  svg {
+    flex: none;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* CJK & Korean typography polish */
+  :lang(zh) h1, :lang(ja) h1, :lang(ko) h1 {
+    letter-spacing: -0.025em;
+    font-weight: 600;
+    line-height: 1.28;
+  }
+
+  :lang(ko) {
+    word-break: keep-all;
+  }
+
+  .tabular-nums, small, .count, .file-types {
+    font-variant-numeric: tabular-nums;
+  }
+
+}
+
+/* Unlayered reduced-motion override naturally takes precedence over Tailwind utility layers without !important */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
+  }
+
+  [data-slot="scroll-reveal"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media print {
+  [data-slot="scroll-reveal"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Single-source CJK display tracking: Latin negative tracking never squeezes CJK ideographs (unlayered wins over preset vars) */
+:root:lang(zh) {
+  --heading-tracking: 0em;
+}
+
+::selection {
+  background: color-mix(in oklch, var(--primary-ink, var(--primary)) 20%, transparent);
+}
+
+/* Compact icon-rail layout for brand and footer slots without touching portal-mounted mobile drawers */
+[data-slot="sidebar-wrapper"][data-collapsed="true"] [data-slot="sidebar-header"] {
+  padding-inline: 0;
+  justify-content: center;
+}
+[data-slot="sidebar-wrapper"][data-collapsed="true"] [data-slot="sidebar-header"] > * {
+  gap: 0;
+  justify-content: center;
+}
+[data-slot="sidebar-wrapper"][data-collapsed="true"] [data-slot="sidebar-header"] > * > :not(:first-child) {
+  display: none;
+}
+[data-slot="sidebar-wrapper"][data-collapsed="true"] [data-slot="sidebar-header"] > * > :first-child {
+  max-width: 28px;
+  max-height: 28px;
+}
+[data-slot="sidebar-wrapper"][data-collapsed="true"] [data-slot="sidebar-footer"] {
+  padding-inline: 0.5rem;
+}
+[data-slot="sidebar-wrapper"][data-collapsed="true"] [data-slot="sidebar-footer"] > * {
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+[data-slot="sidebar-wrapper"][data-collapsed="true"] [data-slot="sidebar-footer"] > * > div {
+  justify-content: center;
+  gap: 0;
+}
+[data-slot="sidebar-wrapper"][data-collapsed="true"] [data-slot="sidebar-footer"] > * > div > :not(:first-child),
+[data-slot="sidebar-wrapper"][data-collapsed="true"] [data-slot="sidebar-footer"] > * > a {
+  display: none;
+}

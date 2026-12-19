@@ -1,0 +1,1594 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "VoltAgent/awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md",
+    "license": "MIT",
+    "note": "Only visual design tokens and structural guidelines are referenced; always replace all brand names, logos, and copy with your own product identity."
+  },
+  "total": 82,
+  "curatedSlugs": [
+    "vercel",
+    "apple",
+    "claude",
+    "airbnb",
+    "supabase",
+    "wise",
+    "ibm",
+    "clickhouse",
+    "posthog",
+    "resend"
+  ],
+  "categories": [
+    "ai",
+    "automotive",
+    "consumer",
+    "creative",
+    "devtools",
+    "editorial",
+    "fintech",
+    "retro",
+    "saas"
+  ],
+  "items": [
+    {
+      "slug": "1win",
+      "name": "1win",
+      "category": "consumer",
+      "section": "Media & Consumer Tech",
+      "mode": "dark",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Crypto casino and sportsbook. Near-black canvas, vivid green action color, dense game-tile rails",
+      "swatches": {
+        "background": "#141415",
+        "surface": "#2e3035",
+        "primary": "#00b24b",
+        "foreground": "#f0f2f5"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/1win/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "airbnb",
+      "name": "Airbnb",
+      "category": "consumer",
+      "section": "E-commerce & Retail",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": true,
+      "summary": "Travel marketplace. Warm coral accent, photography-driven, rounded UI",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "primary": "#ff385c",
+        "foreground": "#222222"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/airbnb/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "airtable",
+      "name": "Airtable",
+      "category": "creative",
+      "section": "Design & Creative Tools",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Spreadsheet-database hybrid. Colorful, friendly, structured data aesthetic",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#f8fafc",
+        "primary": "#181d26",
+        "foreground": "#181d26"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/airtable/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "aljazeera",
+      "name": "Al Jazeera",
+      "category": "editorial",
+      "section": "Media & Consumer Tech",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Global news network. Flat white paper, dense Roboto headlines, orange signature and live red",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "primary": "#fa9000",
+        "foreground": "#000000"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/aljazeera/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "apple",
+      "name": "Apple",
+      "category": "consumer",
+      "section": "Media & Consumer Tech",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": true,
+      "summary": "Consumer electronics. Premium white space, SF Pro, cinematic imagery",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#f5f5f7",
+        "primary": "#0066cc",
+        "foreground": "#1d1d1f"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/apple/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "binance",
+      "name": "Binance",
+      "category": "fintech",
+      "section": "Fintech & Crypto",
+      "mode": "dual",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Crypto exchange. Bold Binance Yellow on monochrome, trading-floor urgency",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#1e2329",
+        "primary": "#fcd535",
+        "foreground": "#181a20"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/binance/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "bmw",
+      "name": "BMW",
+      "category": "automotive",
+      "section": "Automotive",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Luxury automotive. Dark premium surfaces, precise German engineering aesthetic",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#fafafa",
+        "primary": "#1c69d4",
+        "foreground": "#262626"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/bmw/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "bmw-m",
+      "name": "BMW M",
+      "category": "automotive",
+      "section": "Automotive",
+      "mode": "dark",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Performance automotive. Motorsport-inspired contrast, M color accents, precision-driven layout",
+      "swatches": {
+        "background": "#000000",
+        "surface": "#1a1a1a",
+        "primary": "#ffffff",
+        "foreground": "#ffffff"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/bmw-m/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "bugatti",
+      "name": "Bugatti",
+      "category": "automotive",
+      "section": "Automotive",
+      "mode": "dark",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Luxury hypercar. Cinema-black canvas, monochrome austerity, monumental display type",
+      "swatches": {
+        "background": "#000000",
+        "surface": "#141414",
+        "primary": "#ffffff",
+        "foreground": "#ffffff"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/bugatti/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "cal",
+      "name": "Cal.com",
+      "category": "saas",
+      "section": "Productivity & SaaS",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Open-source scheduling. Clean neutral UI, developer-oriented simplicity",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#f5f5f5",
+        "primary": "#111111",
+        "foreground": "#111111"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/cal/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "claude",
+      "name": "Claude",
+      "category": "ai",
+      "section": "AI & LLM Platforms",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": true,
+      "summary": "Anthropic's AI assistant. Warm terracotta accent, clean editorial layout",
+      "swatches": {
+        "background": "#faf9f5",
+        "surface": "#efe9de",
+        "primary": "#cc785c",
+        "foreground": "#141413"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/claude/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "clay",
+      "name": "Clay",
+      "category": "creative",
+      "section": "Design & Creative Tools",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Creative agency. Organic shapes, soft gradients, art-directed layout",
+      "swatches": {
+        "background": "#fffaf0",
+        "surface": "#f5f0e0",
+        "primary": "#0a0a0a",
+        "foreground": "#0a0a0a"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/clay/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "clickhouse",
+      "name": "ClickHouse",
+      "category": "devtools",
+      "section": "Backend, Database & DevOps",
+      "mode": "dark",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": true,
+      "summary": "Fast analytics database. Yellow-accented, technical documentation style",
+      "swatches": {
+        "background": "#0a0a0a",
+        "surface": "#1a1a1a",
+        "primary": "#faff69",
+        "foreground": "#ffffff"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/clickhouse/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "cohere",
+      "name": "Cohere",
+      "category": "ai",
+      "section": "AI & LLM Platforms",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Enterprise AI platform. Vibrant gradients, data-rich dashboard aesthetic",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "primary": "#17171c",
+        "foreground": "#212121"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/cohere/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "coinbase",
+      "name": "Coinbase",
+      "category": "fintech",
+      "section": "Fintech & Crypto",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Crypto exchange. Clean blue identity, trust-focused, institutional feel",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "primary": "#0052ff",
+        "foreground": "#0a0b0d"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/coinbase/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "composio",
+      "name": "Composio",
+      "category": "devtools",
+      "section": "Backend, Database & DevOps",
+      "mode": "dark",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Tool integration platform. Modern dark with colorful integration icons",
+      "swatches": {
+        "background": "#0f0f0f",
+        "surface": "#181818",
+        "primary": "#0007cd",
+        "foreground": "#ffffff"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/composio/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "dell-1996",
+      "name": "Dell (1996)",
+      "category": "retro",
+      "section": "Retro Web · DESIGN.md Nostalgia",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Catalog-era enterprise web. Literal black page frame, flat color-block \"ribbon cards\", chunky Helvetica-Black titles over Times Roman body, and hand-cut GIF stickers (NEW! bursts, award seals, beveled product photos).",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "primary": "#e91d2a",
+        "foreground": "#000000"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/dell-1996/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "dji",
+      "name": "DJI",
+      "category": "consumer",
+      "section": "Media & Consumer Tech",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Drone and camera maker. Studio product tiles, engineering-blue pills, tight Open Sans",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#f7f9fa",
+        "primary": "#0070d5",
+        "foreground": "#262626"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/dji/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "elevenlabs",
+      "name": "ElevenLabs",
+      "category": "ai",
+      "section": "AI & LLM Platforms",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "AI voice platform. Dark cinematic UI, audio-waveform aesthetics",
+      "swatches": {
+        "background": "#f5f5f5",
+        "surface": "#ffffff",
+        "primary": "#292524",
+        "foreground": "#0c0a09"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/elevenlabs/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "expo",
+      "name": "Expo",
+      "category": "devtools",
+      "section": "Developer Tools & IDEs",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "React Native platform. Dark theme, tight letter-spacing, code-centric",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "primary": "#000000",
+        "foreground": "#171717"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/expo/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "ferrari",
+      "name": "Ferrari",
+      "category": "automotive",
+      "section": "Automotive",
+      "mode": "dark",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Luxury automotive. Chiaroscuro black-white editorial, Ferrari Red with extreme sparseness",
+      "swatches": {
+        "background": "#181818",
+        "surface": "#303030",
+        "primary": "#da291c",
+        "foreground": "#ffffff"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/ferrari/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "figma",
+      "name": "Figma",
+      "category": "creative",
+      "section": "Design & Creative Tools",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Collaborative design tool. Vibrant multi-color, playful yet professional",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#f7f7f5",
+        "primary": "#000000",
+        "foreground": "#000000"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/figma/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "framer",
+      "name": "Framer",
+      "category": "creative",
+      "section": "Design & Creative Tools",
+      "mode": "dark",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Website builder. Bold black and blue, motion-first, design-forward",
+      "swatches": {
+        "background": "#090909",
+        "surface": "#141414",
+        "primary": "#ffffff",
+        "foreground": "#ffffff"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/framer/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "hashicorp",
+      "name": "HashiCorp",
+      "category": "devtools",
+      "section": "Backend, Database & DevOps",
+      "mode": "dark",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Infrastructure automation. Enterprise-clean, black and white",
+      "swatches": {
+        "background": "#000000",
+        "surface": "#15181e",
+        "primary": "#000000",
+        "foreground": "#ffffff"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/hashicorp/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "hp",
+      "name": "HP",
+      "category": "consumer",
+      "section": "Media & Consumer Tech",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "PC and printer maker. Pure white canvas, HP Electric Blue signal CTA, geometric Forma DJR Micro, blue chevron decorations",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "primary": "#024ad8",
+        "foreground": "#1a1a1a"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/hp/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "ibm",
+      "name": "IBM",
+      "category": "consumer",
+      "section": "Media & Consumer Tech",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": true,
+      "summary": "Enterprise technology. Carbon design system, structured blue palette",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#f4f4f4",
+        "primary": "#0f62fe",
+        "foreground": "#161616"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/ibm/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "intercom",
+      "name": "Intercom",
+      "category": "saas",
+      "section": "Productivity & SaaS",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Customer messaging. Friendly blue palette, conversational UI patterns",
+      "swatches": {
+        "background": "#f5f1ec",
+        "surface": "#ffffff",
+        "primary": "#111111",
+        "foreground": "#111111"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/intercom/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "jobright",
+      "name": "Jobright",
+      "category": "ai",
+      "section": "AI & LLM Platforms",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "AI job-hunting platform. Spring-mint green, black pill buttons, condensed Titillium headlines",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#f2f4f5",
+        "primary": "#00f0a0",
+        "foreground": "#000000"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/jobright/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "kraken",
+      "name": "Kraken",
+      "category": "fintech",
+      "section": "Fintech & Crypto",
+      "mode": "dark",
+      "format": "markdown",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Crypto trading platform. Purple-accented dark UI, data-dense dashboards",
+      "swatches": {
+        "background": "#7132f5",
+        "surface": "#ffffff",
+        "primary": "#7132f5",
+        "foreground": "#101114"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/kraken/DESIGN.md",
+      "purple": true
+    },
+    {
+      "slug": "lamborghini",
+      "name": "Lamborghini",
+      "category": "automotive",
+      "section": "Automotive",
+      "mode": "light",
+      "format": "markdown",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Luxury automotive. True black cathedral, gold accent, LamboType custom Neo-Grotesk",
+      "swatches": {
+        "background": "#ffc000",
+        "surface": "#000000",
+        "primary": "#ffc000",
+        "foreground": "#ffffff"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/lamborghini/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "linear.app",
+      "name": "Linear",
+      "category": "saas",
+      "section": "Productivity & SaaS",
+      "mode": "dark",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Project management for engineers. Ultra-minimal, precise, purple accent",
+      "swatches": {
+        "background": "#010102",
+        "surface": "#0f1011",
+        "primary": "#5e6ad2",
+        "foreground": "#f7f8f8"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/linear.app/DESIGN.md",
+      "purple": true
+    },
+    {
+      "slug": "lovable",
+      "name": "Lovable",
+      "category": "devtools",
+      "section": "Developer Tools & IDEs",
+      "mode": "light",
+      "format": "markdown",
+      "license": "MIT",
+      "curated": false,
+      "summary": "AI full-stack builder. Playful gradients, friendly dev aesthetic",
+      "swatches": {
+        "background": "#f7f4ed",
+        "surface": "#f7f4ed",
+        "primary": "#5f5f5d",
+        "foreground": "#1c1c1c"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/lovable/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "mastercard",
+      "name": "Mastercard",
+      "category": "fintech",
+      "section": "Fintech & Crypto",
+      "mode": "dark",
+      "format": "markdown",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Global payments network. Warm cream canvas, orbital pill shapes, editorial warmth",
+      "swatches": {
+        "background": "#141413",
+        "surface": "#141413",
+        "primary": "#eb001b",
+        "foreground": "#141413"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/mastercard/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "mercury",
+      "name": "Mercury",
+      "category": "fintech",
+      "section": "Fintech & Crypto",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Startup banking platform. Ink-violet night world, indigo action pill, light custom sans",
+      "swatches": {
+        "background": "#fbfcfd",
+        "surface": "#ffffff",
+        "primary": "#5266eb",
+        "foreground": "#28253b"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/mercury/DESIGN.md",
+      "purple": true
+    },
+    {
+      "slug": "meta",
+      "name": "Meta",
+      "category": "consumer",
+      "section": "E-commerce & Retail",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Tech retail store. Photography-first, binary light/dark surfaces, Meta Blue CTAs",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#f1f4f7",
+        "primary": "#0064e0",
+        "foreground": "#1c1e21"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/meta/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "minimax",
+      "name": "Minimax",
+      "category": "ai",
+      "section": "AI & LLM Platforms",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "AI model provider. Bold dark interface with neon accents",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#f7f8fa",
+        "primary": "#0a0a0a",
+        "foreground": "#0a0a0a"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/minimax/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "miro",
+      "name": "Miro",
+      "category": "creative",
+      "section": "Design & Creative Tools",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Visual collaboration. Bright yellow accent, infinite canvas aesthetic",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#f7f8fa",
+        "primary": "#1c1c1e",
+        "foreground": "#1c1c1e"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/miro/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "mistral.ai",
+      "name": "Mistral AI",
+      "category": "ai",
+      "section": "AI & LLM Platforms",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Open-weight LLM provider. French-engineered minimalism, purple-toned",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#fafafa",
+        "primary": "#fa520f",
+        "foreground": "#1f1f1f"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/mistral.ai/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "mongodb",
+      "name": "MongoDB",
+      "category": "devtools",
+      "section": "Backend, Database & DevOps",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Document database. Green leaf branding, developer documentation focus",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#f9fbfa",
+        "primary": "#00ed64",
+        "foreground": "#001e2b"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/mongodb/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "mydealz",
+      "name": "mydealz",
+      "category": "consumer",
+      "section": "E-commerce & Retail",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "German deals community. Dense white-card feed, hot and cold voting pill, brand green",
+      "swatches": {
+        "background": "#f3f5f7",
+        "surface": "#ffffff",
+        "primary": "#30a83c",
+        "foreground": "#000000"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/mydealz/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "nerdwallet",
+      "name": "NerdWallet",
+      "category": "fintech",
+      "section": "Fintech & Crypto",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Personal finance comparison platform. Deep spruce green, mint washes, near-square corners",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#f7f7f7",
+        "primary": "#008254",
+        "foreground": "#000000"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/nerdwallet/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "nike",
+      "name": "Nike",
+      "category": "consumer",
+      "section": "E-commerce & Retail",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Athletic retail. Monochrome UI, massive uppercase Futura, full-bleed photography",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "primary": "#111111",
+        "foreground": "#111111"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/nike/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "nintendo-2001",
+      "name": "Nintendo.com (2001)",
+      "category": "retro",
+      "section": "Retro Web · DESIGN.md Nostalgia",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Y2K \"console chrome\" web. Brushed-periwinkle beveled metal panels, a halftone-dotted carbon nav glowing amber, outlined Arial-Black box-art wordmarks over circuit-board hero fields, and a pixel Mario welcome bubble.",
+      "swatches": {
+        "background": "#7a8aba",
+        "surface": "#ffffff",
+        "primary": "#e60012",
+        "foreground": "#21242e"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/nintendo-2001/DESIGN.md",
+      "purple": true
+    },
+    {
+      "slug": "notion",
+      "name": "Notion",
+      "category": "saas",
+      "section": "Productivity & SaaS",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "All-in-one workspace. Warm minimalism, serif headings, soft surfaces",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#f6f5f4",
+        "primary": "#5645d4",
+        "foreground": "#1a1a1a"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/notion/DESIGN.md",
+      "purple": true
+    },
+    {
+      "slug": "nvidia",
+      "name": "NVIDIA",
+      "category": "consumer",
+      "section": "Media & Consumer Tech",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "GPU computing. Green-black energy, technical power aesthetic",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#f7f7f7",
+        "primary": "#76b900",
+        "foreground": "#000000"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/nvidia/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "ollama",
+      "name": "Ollama",
+      "category": "ai",
+      "section": "AI & LLM Platforms",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Run LLMs locally. Terminal-first, monochrome simplicity",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "primary": "#000000",
+        "foreground": "#000000"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/ollama/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "opencode.ai",
+      "name": "OpenCode AI",
+      "category": "ai",
+      "section": "AI & LLM Platforms",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "AI coding platform. Developer-centric dark theme",
+      "swatches": {
+        "background": "#fdfcfc",
+        "surface": "#f1eeee",
+        "primary": "#201d1d",
+        "foreground": "#201d1d"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/opencode.ai/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "oracle",
+      "name": "Oracle",
+      "category": "devtools",
+      "section": "Backend, Database & DevOps",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Enterprise cloud and database software. Warm neutral ladder, charcoal-only actions, red saved for the wordmark",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#fbf9f8",
+        "primary": "#312d2a",
+        "foreground": "#161513"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/oracle/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "oura",
+      "name": "Oura",
+      "category": "consumer",
+      "section": "Media & Consumer Tech",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Smart ring wellness brand. Warm paper cream, editorial serif, earth-tone accents",
+      "swatches": {
+        "background": "#f7f1e8",
+        "surface": "#ffffff",
+        "primary": "#2a72de",
+        "foreground": "#1c1b1a"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/oura/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "pinterest",
+      "name": "Pinterest",
+      "category": "consumer",
+      "section": "Media & Consumer Tech",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Visual discovery platform. Red accent, masonry grid, image-first",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#f6f6f3",
+        "primary": "#e60023",
+        "foreground": "#000000"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/pinterest/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "playstation",
+      "name": "PlayStation",
+      "category": "consumer",
+      "section": "Media & Consumer Tech",
+      "mode": "dual",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Gaming console retail. Three-surface channel layout, cyan hover-scale interaction",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#f5f7fa",
+        "primary": "#0070d1",
+        "foreground": "#000000"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/playstation/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "posthog",
+      "name": "PostHog",
+      "category": "devtools",
+      "section": "Backend, Database & DevOps",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": true,
+      "summary": "Product analytics. Playful hedgehog branding, developer-friendly dark UI",
+      "swatches": {
+        "background": "#eeefe9",
+        "surface": "#ffffff",
+        "primary": "#f7a501",
+        "foreground": "#23251d"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/posthog/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "raycast",
+      "name": "Raycast",
+      "category": "devtools",
+      "section": "Developer Tools & IDEs",
+      "mode": "dark",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Productivity launcher. Sleek dark chrome, vibrant gradient accents",
+      "swatches": {
+        "background": "#07080a",
+        "surface": "#121212",
+        "primary": "#ffffff",
+        "foreground": "#f4f4f6"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/raycast/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "renault",
+      "name": "Renault",
+      "category": "automotive",
+      "section": "Automotive",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "French automotive. Vivid aurora gradients, NouvelR proprietary typeface, zero-radius buttons",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "primary": "#ffed00",
+        "foreground": "#000000"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/renault/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "replicate",
+      "name": "Replicate",
+      "category": "ai",
+      "section": "AI & LLM Platforms",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Run ML models via API. Clean white canvas, code-forward",
+      "swatches": {
+        "background": "#f9f7f3",
+        "surface": "#ffffff",
+        "primary": "#ea2804",
+        "foreground": "#202020"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/replicate/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "resend",
+      "name": "Resend",
+      "category": "saas",
+      "section": "Productivity & SaaS",
+      "mode": "dark",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": true,
+      "summary": "Email API for developers. Minimal dark theme, monospace accents",
+      "swatches": {
+        "background": "#000000",
+        "surface": "#0a0a0c",
+        "primary": "#fcfdff",
+        "foreground": "#fcfdff"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/resend/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "revolut",
+      "name": "Revolut",
+      "category": "fintech",
+      "section": "Fintech & Crypto",
+      "mode": "dual",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Digital banking. Sleek dark interface, gradient cards, fintech precision",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "primary": "#494fdf",
+        "foreground": "#191c1f"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/revolut/DESIGN.md",
+      "purple": true
+    },
+    {
+      "slug": "runwayml",
+      "name": "Runway",
+      "category": "ai",
+      "section": "AI & LLM Platforms",
+      "mode": "dark",
+      "format": "markdown",
+      "license": "MIT",
+      "curated": false,
+      "summary": "AI creative-tools platform with an editorial film-festival aesthetic — cinematic dark heroes, paper-white reading bands, single proprietary sans, and pure black pill CTAs.",
+      "swatches": {
+        "background": "#000000",
+        "surface": "#1a1a1a",
+        "primary": "#e9ecf2",
+        "foreground": "#ffffff"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/runwayml/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "sanity",
+      "name": "Sanity",
+      "category": "devtools",
+      "section": "Backend, Database & DevOps",
+      "mode": "dark",
+      "format": "markdown",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Headless content platform with a dark-first editorial marketing surface — 112px display type, IBM Plex Mono technical eyebrows, and a single coral-red accent reserved for the highest-priority CTA.",
+      "swatches": {
+        "background": "#0b0b0b",
+        "surface": "#0b0b0b",
+        "primary": "#f36458",
+        "foreground": "#0b0b0b"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/sanity/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "sap",
+      "name": "SAP",
+      "category": "saas",
+      "section": "Productivity & SaaS",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Enterprise business software. White canvas, flat blue bands, application-frame chrome",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "primary": "#0057d2",
+        "foreground": "#000000"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/sap/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "sentry",
+      "name": "Sentry",
+      "category": "devtools",
+      "section": "Backend, Database & DevOps",
+      "mode": "dark",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Error monitoring. Dark dashboard, data-dense, pink-purple accent",
+      "swatches": {
+        "background": "#1f1633",
+        "surface": "#1f1633",
+        "primary": "#150f23",
+        "foreground": "#1f1633"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/sentry/DESIGN.md",
+      "purple": true
+    },
+    {
+      "slug": "shopify",
+      "name": "Shopify",
+      "category": "consumer",
+      "section": "E-commerce & Retail",
+      "mode": "dual",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "E-commerce platform. Dark-first cinematic, neon green accent, ultra-light display type",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "primary": "#000000",
+        "foreground": "#000000"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/shopify/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "slack",
+      "name": "Slack",
+      "category": "saas",
+      "section": "Productivity & SaaS",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Workplace messaging platform. Deep aubergine primary, cream-lavender hero warmth, crisp white UI surfaces, pill CTAs",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "primary": "#4a154b",
+        "foreground": "#1d1d1d"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/slack/DESIGN.md",
+      "purple": true
+    },
+    {
+      "slug": "spacex",
+      "name": "SpaceX",
+      "category": "consumer",
+      "section": "Media & Consumer Tech",
+      "mode": "dual",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Space technology. Stark black and white, full-bleed imagery, futuristic",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "primary": "#000000",
+        "foreground": "#000000"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/spacex/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "spotify",
+      "name": "Spotify",
+      "category": "consumer",
+      "section": "Media & Consumer Tech",
+      "mode": "dark",
+      "format": "markdown",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Music streaming. Vibrant green on dark, bold type, album-art-driven",
+      "swatches": {
+        "background": "#121212",
+        "surface": "#121212",
+        "primary": "#1ed760",
+        "foreground": "#121212"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/spotify/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "starbucks",
+      "name": "Starbucks",
+      "category": "consumer",
+      "section": "E-commerce & Retail",
+      "mode": "dark",
+      "format": "markdown",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Coffee retail flagship. Four-tier earth-green system, warm cream canvas, proprietary SoDoSans typography",
+      "swatches": {
+        "background": "#1e3932",
+        "surface": "#1e3932",
+        "primary": "#006241",
+        "foreground": "#000000"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/starbucks/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "stripe",
+      "name": "Stripe",
+      "category": "fintech",
+      "section": "Fintech & Crypto",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Payment infrastructure. Signature purple gradients, weight-300 elegance",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#f6f9fc",
+        "primary": "#533afd",
+        "foreground": "#0d253d"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/stripe/DESIGN.md",
+      "purple": true
+    },
+    {
+      "slug": "supabase",
+      "name": "Supabase",
+      "category": "devtools",
+      "section": "Backend, Database & DevOps",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": true,
+      "summary": "Open-source Firebase alternative. Dark emerald theme, code-first",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#fafafa",
+        "primary": "#3ecf8e",
+        "foreground": "#171717"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/supabase/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "superhuman",
+      "name": "Superhuman",
+      "category": "devtools",
+      "section": "Developer Tools & IDEs",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Fast email client. Premium dark UI, keyboard-first, purple glow",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#fafaf8",
+        "primary": "#1b1938",
+        "foreground": "#292827"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/superhuman/DESIGN.md",
+      "purple": true
+    },
+    {
+      "slug": "tesla",
+      "name": "Tesla",
+      "category": "automotive",
+      "section": "Automotive",
+      "mode": "dark",
+      "format": "markdown",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Electric vehicles. Radical subtraction, cinematic full-viewport photography, Universal Sans",
+      "swatches": {
+        "background": "#3e6ae1",
+        "surface": "#ffffff",
+        "primary": "#3e6ae1",
+        "foreground": "#ffffff"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/tesla/DESIGN.md",
+      "purple": true
+    },
+    {
+      "slug": "theverge",
+      "name": "The Verge",
+      "category": "editorial",
+      "section": "Media & Consumer Tech",
+      "mode": "dark",
+      "format": "markdown",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Tech editorial media. Acid-mint and ultraviolet accents, Manuka display type",
+      "swatches": {
+        "background": "#131313",
+        "surface": "#309875",
+        "primary": "#3cffd0",
+        "foreground": "#ffffff"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/theverge/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "together.ai",
+      "name": "Together AI",
+      "category": "ai",
+      "section": "AI & LLM Platforms",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Open-source AI infrastructure. Technical, blueprint-style design",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "primary": "#000000",
+        "foreground": "#000000"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/together.ai/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "uber",
+      "name": "Uber",
+      "category": "consumer",
+      "section": "Media & Consumer Tech",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Mobility platform. Bold black and white, tight type, urban energy",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#efefef",
+        "primary": "#000000",
+        "foreground": "#000000"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/uber/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "vercel",
+      "name": "Vercel",
+      "category": "devtools",
+      "section": "Developer Tools & IDEs",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": true,
+      "summary": "Frontend deployment platform. Black and white precision, Geist font",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#fafafa",
+        "primary": "#171717",
+        "foreground": "#171717"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/vercel/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "vodafone",
+      "name": "Vodafone",
+      "category": "consumer",
+      "section": "Media & Consumer Tech",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Global telecom brand. Monumental uppercase display, Vodafone Red chapter bands",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#f2f2f2",
+        "primary": "#e60000",
+        "foreground": "#25282b"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/vodafone/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "voltagent",
+      "name": "VoltAgent",
+      "category": "ai",
+      "section": "AI & LLM Platforms",
+      "mode": "dark",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "AI agent framework. Void-black canvas, emerald accent, terminal-native",
+      "swatches": {
+        "background": "#101010",
+        "surface": "#1a1a1a",
+        "primary": "#00d992",
+        "foreground": "#f2f2f2"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/voltagent/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "warp",
+      "name": "Warp",
+      "category": "devtools",
+      "section": "Developer Tools & IDEs",
+      "mode": "dark",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Modern terminal. Dark IDE-like interface, block-based command UI",
+      "swatches": {
+        "background": "#2b2622",
+        "surface": "#383330",
+        "primary": "#f7f5f0",
+        "foreground": "#f7f5f0"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/warp/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "webflow",
+      "name": "Webflow",
+      "category": "creative",
+      "section": "Design & Creative Tools",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Visual web builder. Blue-accented, polished marketing site aesthetic",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "primary": "#080808",
+        "foreground": "#080808"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/webflow/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "wired",
+      "name": "WIRED",
+      "category": "editorial",
+      "section": "Media & Consumer Tech",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Tech magazine. Paper-white broadsheet density, custom serif, ink-blue links",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#f5f5f5",
+        "primary": "#000000",
+        "foreground": "#000000"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/wired/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "wise",
+      "name": "Wise",
+      "category": "fintech",
+      "section": "Fintech & Crypto",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": true,
+      "summary": "International money transfer. Bright green accent, friendly and clear",
+      "swatches": {
+        "background": "#ffffff",
+        "surface": "#e8ebe6",
+        "primary": "#9fe870",
+        "foreground": "#0e0f0c"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/wise/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "x.ai",
+      "name": "xAI",
+      "category": "ai",
+      "section": "AI & LLM Platforms",
+      "mode": "dark",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Elon Musk's AI lab. Stark monochrome, futuristic minimalism",
+      "swatches": {
+        "background": "#0a0a0a",
+        "surface": "#1a1c20",
+        "primary": "#ffffff",
+        "foreground": "#ffffff"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/x.ai/DESIGN.md",
+      "purple": false
+    },
+    {
+      "slug": "zapier",
+      "name": "Zapier",
+      "category": "saas",
+      "section": "Productivity & SaaS",
+      "mode": "light",
+      "format": "yaml",
+      "license": "MIT",
+      "curated": false,
+      "summary": "Automation platform. Warm orange, friendly illustration-driven",
+      "swatches": {
+        "background": "#fffefb",
+        "surface": "#f8f4f0",
+        "primary": "#ff4f00",
+        "foreground": "#201515"
+      },
+      "rawUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/zapier/DESIGN.md",
+      "purple": false
+    }
+  ],
+  "licenseFilter": "MIT-only"
+}

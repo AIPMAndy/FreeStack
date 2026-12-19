@@ -1,0 +1,4 @@
+/.scratch/
+/.changesets/.release-backup/
+/node_modules/
+.DS_Store

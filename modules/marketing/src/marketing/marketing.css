@@ -1,0 +1,760 @@
+/* Marketing Shell · Editorial Rice-Paper & Crimson Seal (--a7s-* tokens) */
+.mkt-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--a7s-paper, #FAF8F3);
+  color: var(--a7s-ink, #1D1C1A);
+  font-family: var(--a7s-sans, Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif);
+}
+
+.mkt-container {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 0 clamp(1.1rem, 3.5vw, 2.5rem);
+}
+
+/* Sticky Editorial Header */
+.mkt-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--a7s-paper, #FAF8F3) 92%, transparent);
+  border-bottom: 1px solid var(--a7s-hairline, rgba(29, 28, 26, 0.11));
+}
+
+.mkt-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  min-height: 70px;
+  padding: 0.75rem 0;
+}
+
+.mkt-brand {
+  font-family: var(--a7s-serif, Newsreader, "Songti SC", Georgia, serif);
+  font-weight: 600;
+  font-size: 1.38rem;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+  color: var(--a7s-ink, #1D1C1A);
+  white-space: nowrap;
+}
+
+.mkt-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.45rem;
+  font-size: 0.92rem;
+}
+
+.mkt-nav a {
+  text-decoration: none;
+  color: var(--a7s-ink-muted, #5C5852);
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.mkt-nav a:hover {
+  color: var(--a7s-ink, #1D1C1A);
+}
+
+.mkt-nav a[aria-current='page'] {
+  color: var(--a7s-ink, #1D1C1A);
+  font-weight: 560;
+  border-bottom-color: var(--a7s-seal, #8F2429);
+}
+
+.mkt-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.mkt-header-actions select {
+  appearance: auto;
+  min-height: 36px;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-input, 8px);
+  border: 1px solid var(--border, var(--a7s-hairline, rgba(29, 28, 26, 0.11)));
+  background: var(--card, transparent);
+  color: var(--foreground, var(--a7s-ink, #1D1C1A));
+  font-size: 0.86rem;
+}
+
+.mkt-main {
+  flex: 1;
+  overflow-x: clip;
+}
+
+.mkt-section {
+  padding: clamp(3.5rem, 6.8vw, 6rem) 0;
+  border-bottom: 1px solid var(--border, var(--a7s-hairline, rgba(29, 28, 26, 0.11)));
+}
+.mkt-section:last-child {
+  border-bottom: 0;
+}
+
+/* Theme-Aware Hero Stage */
+.mkt-hero {
+  text-align: center;
+  padding: clamp(4.25rem, 9vw, 7.25rem) 0 clamp(3.5rem, 6.5vw, 5.25rem);
+  border-bottom: 1px solid var(--border, var(--a7s-hairline, rgba(29, 28, 26, 0.11)));
+  background-image: var(--hero-accent-bg, none);
+  background-size: var(--hero-accent-size, 100% 100%);
+  background-position: top center;
+}
+
+.mkt-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono-stack, var(--a7s-mono, monospace));
+  font-size: 0.78rem;
+  font-weight: 540;
+  letter-spacing: 0.06em;
+  color: var(--a7s-seal-text, #8F2429);
+  margin-bottom: 1.35rem;
+}
+.mkt-eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-badge, 50%);
+  background: var(--primary, var(--a7s-seal, #8F2429));
+}
+
+.mkt-hero h1 {
+  font-family: var(--font-display-stack, var(--a7s-serif, Newsreader, "Songti SC", Georgia, serif));
+  font-weight: var(--heading-weight, 600);
+  font-size: clamp(2.35rem, 5.2vw, 3.95rem);
+  line-height: var(--heading-line-height, 1.08);
+  letter-spacing: var(--heading-tracking, -0.036em);
+  max-width: 18ch;
+  margin: 0 auto 1.35rem;
+  text-wrap: balance;
+  color: var(--foreground, var(--a7s-ink, #1D1C1A));
+}
+
+.mkt-lead {
+  font-size: clamp(1.04rem, 1.7vw, 1.22rem);
+  line-height: 1.72;
+  max-width: 56ch;
+  margin: 0 auto 2.25rem;
+  color: var(--muted-foreground, var(--a7s-ink-muted, #5C5852));
+  text-wrap: pretty;
+}
+
+.mkt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.mkt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.65rem 1.45rem;
+  border-radius: var(--radius-button, 8px);
+  font-size: 0.93rem;
+  font-weight: 550;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--border-strong, var(--a7s-hairline-strong, rgba(29, 28, 26, 0.24)));
+  color: var(--foreground, var(--a7s-ink, #1D1C1A));
+  background: var(--card, transparent);
+  transition: transform 150ms ease, opacity 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.mkt-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--foreground, var(--a7s-ink, #1D1C1A));
+  background: var(--accent, var(--a7s-wash, rgba(29, 28, 26, 0.05)));
+}
+
+.mkt-btn-primary {
+  background: var(--primary, var(--a7s-ink, #1D1C1A));
+  border-color: var(--primary, var(--a7s-ink, #1D1C1A));
+  color: var(--primary-foreground, var(--a7s-on-ink, #FAF8F3));
+  box-shadow: var(--button-primary-shadow, none);
+}
+
+.mkt-btn-primary:hover {
+  background: var(--primary-hover, var(--a7s-ink-hover, #35332F));
+  border-color: var(--primary-hover, var(--a7s-ink-hover, #35332F));
+}
+
+.mkt-btn-primary span {
+  color: var(--primary-foreground, var(--a7s-on-ink, #FAF8F3));
+}
+
+.mkt-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+}
+
+.mkt-section-head {
+  text-align: center;
+  max-width: 62ch;
+  margin: 0 auto 3rem;
+}
+
+.mkt-section-head h1,
+.mkt-section-head h2 {
+  font-family: var(--font-display-stack, var(--a7s-serif, Newsreader, "Songti SC", Georgia, serif));
+  font-weight: var(--heading-weight, 600);
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  line-height: var(--heading-line-height, 1.12);
+  letter-spacing: var(--heading-tracking, -0.03em);
+  margin: 0 0 0.75rem;
+  color: var(--foreground, var(--a7s-ink, #1D1C1A));
+}
+
+.mkt-section-head p {
+  margin: 0;
+  color: var(--muted-foreground, var(--a7s-ink-muted, #5C5852));
+  line-height: 1.72;
+  font-size: 1.02rem;
+}
+
+/* Structural Theme-Aware Feature Grid */
+.mkt-grid {
+  display: grid;
+  gap: 1.5rem clamp(1.25rem, 2.5vw, 2rem);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+@media (min-width: 720px) {
+  .mkt-grid:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.mkt-card {
+  padding: 1.5rem 1.5rem 1.6rem;
+  border-radius: var(--radius-card, 12px);
+  border: var(--card-border-width, 1px) solid var(--card-border-color, var(--border, rgba(29, 28, 26, 0.14)));
+  background: var(--card, var(--a7s-surface, #FFFDF9));
+  box-shadow: var(--card-shadow, none);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.mkt-card h3 {
+  margin: 0;
+  font-family: var(--font-display-stack, var(--a7s-serif, Newsreader, "Songti SC", Georgia, serif));
+  font-weight: var(--heading-weight, 600);
+  font-size: 1.24rem;
+  letter-spacing: var(--heading-tracking, -0.02em);
+  color: var(--card-foreground, var(--a7s-ink, #1D1C1A));
+}
+
+.mkt-card p {
+  margin: 0;
+  color: var(--muted-foreground, var(--a7s-ink-muted, #5C5852));
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.mkt-step-num {
+  font-family: var(--a7s-serif, Newsreader, Georgia, serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--a7s-seal-text, #8F2429);
+}
+
+/* Ruled Editorial FAQ Accordion */
+.mkt-faq {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--a7s-hairline, rgba(29, 28, 26, 0.11));
+}
+
+.mkt-faq details {
+  padding: 1.25rem 0;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--a7s-hairline, rgba(29, 28, 26, 0.11));
+}
+
+.mkt-faq summary {
+  cursor: pointer;
+  font-weight: 560;
+  font-size: 1.05rem;
+  color: var(--a7s-ink, #1D1C1A);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.mkt-faq summary::-webkit-details-marker { display: none; }
+.mkt-faq summary::after {
+  content: '+';
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--a7s-seal-text, #8F2429);
+  flex: none;
+}
+.mkt-faq details[open] summary::after { content: '−'; }
+
+.mkt-faq details p {
+  margin: 0.85rem 1.5rem 0 0;
+  color: var(--a7s-ink-muted, #5C5852);
+  line-height: 1.75;
+}
+
+/* Theme-Aware CTA Banner */
+.mkt-banner {
+  padding: clamp(2.5rem, 5vw, 4rem);
+  border-radius: var(--radius-card, 12px);
+  border: var(--card-border-width, 1px) solid var(--card-border-color, var(--border, rgba(29, 28, 26, 0.11)));
+  background: var(--card, var(--a7s-vellum, #F2EFE7));
+  box-shadow: var(--card-shadow, none);
+  text-align: center;
+}
+
+.mkt-banner h2 {
+  font-family: var(--font-display-stack, var(--a7s-serif, Newsreader, "Songti SC", Georgia, serif));
+  font-weight: var(--heading-weight, 600);
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  letter-spacing: var(--heading-tracking, -0.028em);
+  line-height: var(--heading-line-height, 1.12);
+  color: var(--card-foreground, var(--a7s-ink, #1D1C1A));
+}
+
+.mkt-banner p {
+  margin: 0 auto 1.85rem;
+  max-width: 52ch;
+  color: var(--muted-foreground, var(--a7s-ink-muted, #5C5852));
+  line-height: 1.7;
+}
+
+/* Pricing: Monthly/Yearly Toggle & Price Columns */
+.mkt-billing-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.28rem;
+  border-radius: var(--radius-button, 999px);
+  border: 1px solid var(--border, var(--a7s-hairline, rgba(29, 28, 26, 0.11)));
+  background: var(--muted, var(--a7s-vellum, #F2EFE7));
+  margin: 0 auto 2.5rem;
+}
+
+.mkt-billing-toggle button {
+  border: 0;
+  background: transparent;
+  color: var(--muted-foreground, var(--a7s-ink-muted, #5C5852));
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-button, 999px);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 520;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.mkt-billing-toggle button[aria-pressed='true'] {
+  background: var(--primary, var(--a7s-ink, #1D1C1A));
+  color: var(--primary-foreground, var(--a7s-on-ink, #FAF8F3));
+  font-weight: 560;
+}
+
+.mkt-pricing-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.mkt-price-card {
+  padding: 2.15rem 1.85rem;
+  border-radius: var(--radius-card, 12px);
+  border: var(--card-border-width, 1px) solid var(--card-border-color, var(--border, rgba(29, 28, 26, 0.11)));
+  background: var(--card, var(--a7s-surface, #FFFDF9));
+  box-shadow: var(--card-shadow, none);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mkt-price-card.featured {
+  background: var(--card, var(--a7s-vellum, #F2EFE7));
+  border-color: var(--primary, var(--a7s-seal, #8F2429));
+  box-shadow: 0 0 0 1px var(--primary, var(--a7s-seal, #8F2429)), var(--card-shadow, none);
+}
+
+.mkt-price-card h3 {
+  font-family: var(--font-display-stack, var(--a7s-serif, Newsreader, "Songti SC", Georgia, serif));
+  font-size: 1.45rem;
+  font-weight: var(--heading-weight, 600);
+  letter-spacing: var(--heading-tracking, -0.02em);
+  margin: 0;
+  color: var(--card-foreground, var(--a7s-ink, #1D1C1A));
+}
+
+.mkt-price-card > p {
+  margin: 0;
+  color: var(--a7s-ink-muted, #5C5852);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.mkt-pill {
+  align-self: flex-start;
+  font-family: var(--a7s-mono, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--a7s-ink-muted, #5C5852);
+}
+
+.mkt-price-card.featured .mkt-pill {
+  color: var(--a7s-seal-text, #8F2429);
+  font-weight: 600;
+}
+
+.mkt-price-amount {
+  font-family: var(--a7s-serif, Newsreader, Georgia, serif);
+  font-size: 2.75rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding-block: 0.5rem 0.85rem;
+  border-bottom: 1px solid var(--a7s-hairline, rgba(29, 28, 26, 0.11));
+  color: var(--a7s-ink, #1D1C1A);
+}
+
+.mkt-price-amount small {
+  font-family: var(--a7s-sans, Inter, sans-serif);
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--a7s-ink-muted, #5C5852);
+}
+
+.mkt-feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 0.93rem;
+  color: var(--a7s-ink, #1D1C1A);
+}
+
+.mkt-feature-list li::before {
+  content: '— ';
+  color: var(--a7s-seal-text, #8F2429);
+  font-weight: 600;
+}
+
+/* Blog & Changelog Publication Prose */
+.mkt-prose {
+  max-width: 740px;
+  margin: 0 auto;
+  line-height: 1.82;
+  color: var(--a7s-ink, #1D1C1A);
+}
+
+.mkt-prose h1 {
+  font-family: var(--a7s-serif, Newsreader, "Songti SC", Georgia, serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.18;
+  letter-spacing: -0.032em;
+  margin: 0.75rem 0 1rem;
+}
+
+.mkt-prose h2 {
+  font-family: var(--a7s-serif, Newsreader, "Songti SC", Georgia, serif);
+  font-weight: 600;
+  margin: 2.4rem 0 0.85rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--a7s-hairline, rgba(29, 28, 26, 0.11));
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.mkt-prose p {
+  margin: 0 0 1rem;
+  color: var(--a7s-ink-muted, #5C5852);
+}
+
+.mkt-prose a {
+  color: var(--a7s-seal-text, #8F2429);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mkt-prose ul {
+  padding-left: 1.25rem;
+  color: var(--a7s-ink-muted, #5C5852);
+}
+
+.mkt-prose blockquote {
+  margin: 1.6rem 0;
+  padding: 0.95rem 1.25rem;
+  border-left: 3px solid var(--primary-ink, var(--a7s-seal, #8F2429));
+  background: color-mix(in oklch, var(--primary, var(--a7s-seal, #8F2429)) 5%, var(--card, #ffffff));
+  border-radius: 2px var(--radius-card, 10px) var(--radius-card, 10px) 2px;
+  color: var(--foreground, var(--a7s-ink, #1D1C1A));
+}
+
+.mkt-prose blockquote p {
+  color: var(--foreground, var(--a7s-ink, #1D1C1A));
+  opacity: 0.9;
+}
+
+.mkt-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.mkt-prose pre {
+  padding: 1.15rem 1.25rem;
+  border-radius: 10px;
+  overflow-x: auto;
+  background: var(--a7s-vellum, #F2EFE7);
+  border: 1px solid var(--a7s-hairline, rgba(29, 28, 26, 0.11));
+  font-family: var(--a7s-mono, monospace);
+  font-size: 0.88rem;
+}
+
+/* Waitlist Panel */
+.mkt-waitlist-card {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: clamp(2rem, 4vw, 3rem);
+  border-radius: var(--radius-card, 12px);
+  border: var(--card-border-width, 1px) solid var(--card-border-color, var(--border, rgba(29, 28, 26, 0.11)));
+  background: var(--card, var(--a7s-vellum, #F2EFE7));
+  box-shadow: var(--card-shadow, none);
+}
+
+.mkt-waitlist-card h1 {
+  font-family: var(--font-display-stack, var(--a7s-serif, Newsreader, "Songti SC", Georgia, serif));
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  font-weight: var(--heading-weight, 600);
+  letter-spacing: var(--heading-tracking, -0.03em);
+  line-height: var(--heading-line-height, 1.12);
+  margin: 0 0 0.75rem;
+}
+
+.mkt-waitlist-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+.mkt-waitlist-form label {
+  font-size: 0.88rem;
+  font-weight: 550;
+  color: var(--foreground, var(--a7s-ink, #1D1C1A));
+}
+
+.mkt-waitlist-form input[type='email'] {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-input, 8px);
+  border: 1px solid var(--border-strong, var(--a7s-hairline-strong, rgba(29, 28, 26, 0.24)));
+  background: var(--background, var(--a7s-surface, #FFFDF9));
+  color: var(--foreground, var(--a7s-ink, #1D1C1A));
+  font-size: 1rem;
+}
+
+.mkt-waitlist-form input[type='email']:focus {
+  outline: none;
+  border-color: var(--a7s-seal, #8F2429);
+}
+
+.mkt-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.mkt-status {
+  margin: 0.85rem 0 0;
+  font-size: 0.92rem;
+  color: var(--a7s-ink-muted, #5C5852);
+}
+
+.mkt-status[role='alert'] {
+  color: var(--destructive, #DC2626);
+  font-weight: 550;
+}
+
+.mkt-status a {
+  color: var(--a7s-seal-text, #8F2429);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Footer */
+.mkt-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--a7s-hairline, rgba(29, 28, 26, 0.11));
+  padding: 2.25rem 0;
+  font-size: 0.88rem;
+  color: var(--a7s-ink-muted, #5C5852);
+}
+
+.mkt-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .mkt-header-inner { gap: 0.65rem; }
+  .mkt-nav { gap: 0.5rem 1rem; font-size: 0.88rem; }
+  .mkt-header-actions { width: 100%; justify-content: flex-start; }
+  .mkt-btn { padding: 0.6rem 1.15rem; font-size: 0.88rem; }
+  .mkt-pricing-grid { grid-template-columns: minmax(0, 1fr); }
+  .mkt-price-card { padding: 1.5rem 1.25rem; }
+  .mkt-billing-toggle { flex-wrap: wrap; justify-content: center; border-radius: 16px; }
+}
+
+/* GFM Blog Prose Enhancements (Tables, TOC Anchors, Images, Code Copy) */
+.mkt-prose h2,
+.mkt-prose h3 {
+  scroll-margin-top: 5.5rem;
+}
+
+.mkt-prose h3 {
+  font-family: var(--font-display-stack, var(--a7s-serif, Newsreader, Georgia, serif));
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  margin: 1.85rem 0 0.65rem;
+  color: var(--foreground, var(--a7s-ink, #1D1C1A));
+}
+
+.mkt-prose :not(pre) > code {
+  padding: 0.14em 0.4em;
+  border-radius: var(--radius-badge, 6px);
+  background: var(--muted, #f4f4f5);
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+  color: var(--foreground, var(--a7s-ink, #1D1C1A));
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.86em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.mkt-prose hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2.25rem 0;
+}
+
+.mkt-prose ol {
+  list-style: decimal;
+  padding-left: 1.45rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.mkt-prose ul {
+  list-style: disc;
+  padding-left: 1.45rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.mkt-prose li {
+  margin: 0.35rem 0;
+}
+
+.mkt-prose del {
+  opacity: 0.65;
+  text-decoration: line-through;
+}
+
+.mkt-prose .mkt-md-img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-card, 12px);
+  border: 1px solid var(--border);
+  margin: 1.75rem 0;
+}
+
+.mkt-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card, 10px);
+}
+
+.mkt-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.mkt-table-wrap th,
+.mkt-table-wrap td {
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.mkt-table-wrap thead th {
+  background: var(--muted);
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.mkt-table-wrap tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.mkt-code-copy {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+  border-radius: var(--radius-sm, 6px);
+  padding: 0.22rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.mkt-code-copy:hover {
+  background: var(--accent);
+  color: var(--foreground);
+}
