@@ -1,6 +1,6 @@
-# FreeStack v1.4：这个衍生版到底改了什么
+# FreeStack v1.5：这个衍生版到底改了什么
 
-FreeStack 是 [A7s Builder](https://github.com/A7s-AI/a7s-builder) v1.3.0 的独立 MIT 社区衍生版，由 **AIPMAndy** 维护。从 v1.4.0 起，它不再只是「换个名字的上游副本」：生成出来的产品在样式变量、浏览器存储、管理密钥、生成器身份、默认主题和命令行上都使用 FreeStack 自己的体系。
+FreeStack 是 [A7s Builder](https://github.com/A7s-AI/a7s-builder) v1.3.0 的独立 MIT 社区衍生版，由 **AIPMAndy** 维护。从 v1.4.0 起，它不再只是「换个名字的上游副本」：生成出来的产品在样式变量、浏览器存储、管理密钥、生成器身份、默认主题和命令行上都使用 FreeStack 自己的体系。v1.5.0 进一步带来全面的体验优化：增强的诊断、更强的测试覆盖、以及更严谨的版本同步。
 
 ## 自有命名空间
 
@@ -38,4 +38,4 @@ pnpm freestack upgrade --target ../my-product --plan
 
 ## 发布记录
 
-完整历史见 [`CHANGELOG.md`](../CHANGELOG.md)，从顶部 `v1.4.0` 一节开始读。
+完整历史见 [`CHANGELOG.md`](../CHANGELOG.md)，从顶部 `v1.5.0`（体验优化与测试覆盖）与 `v1.4.0`（FreeStack 命名空间与墨青主题）开始读。

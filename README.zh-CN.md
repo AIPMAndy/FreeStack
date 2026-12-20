@@ -5,7 +5,7 @@
 **一句话许愿，把想法做成跑在 Cloudflare 上的生产级 AI 产品。**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-1D1C1A?style=flat-square)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v1.4.0-0E5A4A?style=flat-square)](https://github.com/AIPMAndy/FreeStack/releases)
+[![Release](https://img.shields.io/badge/release-v1.5.0-0E5A4A?style=flat-square)](https://github.com/AIPMAndy/FreeStack/releases)
 [![Node 24 LTS+](https://img.shields.io/badge/Node-24%20LTS%2B-339933?style=flat-square)](docs/INSTALLATION.zh-CN.md)
 [![Cloudflare Native](https://img.shields.io/badge/Cloudflare-cf%20CLI-F38020?style=flat-square)](docs/INSTALLATION.zh-CN.md)
 
@@ -16,6 +16,8 @@
 ---
 
 FreeStack 是 [A7s Builder](https://github.com/A7s-AI/a7s-builder) v1.3.0 的 MIT 社区衍生版，由 AIPMAndy 维护。它是一套面向编程 Agent 的「许愿式」AI 产品脚手架：把一句产品想法交给 **Codex · Orca · Claude Code · Antigravity**，就能在 Cloudflare 上生成本机可预览、可部署的全栈产品。
+
+**v1.5.0 带来全面的体验优化：** 增强的 CLI 诊断、更强的测试覆盖、对齐的中英文文档、改进的可访问性验证与开发体验。
 
 **v1.4.0 起换上 FreeStack 自己的完整身份：** 全链路 FreeStack 命名空间（设计变量、存储键、管理密钥、生成器 ID、技能目录）＋签名默认主题 **FreeStack 墨青**＋自有 `freestack` 命令行（`pnpm freestack doctor`、`info`、`create`、`upgrade`）。详见 [`docs/FREESTACK.zh-CN.md`](docs/FREESTACK.zh-CN.md)。
 

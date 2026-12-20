@@ -1,6 +1,6 @@
-# FreeStack v1.4 — what makes this fork different
+# FreeStack v1.5 — what makes this fork different
 
-FreeStack is an independent MIT community fork of [A7s Builder](https://github.com/A7s-AI/a7s-builder) v1.3.0, maintained by **AIPMAndy**. Starting with v1.4.0 it is no longer just an upstream copy with a new name: the generated product, its tokens, storage, admin credentials, generator identity, default design, and command line all use FreeStack's own namespace.
+FreeStack is an independent MIT community fork of [A7s Builder](https://github.com/A7s-AI/a7s-builder) v1.3.0, maintained by **AIPMAndy**. Starting with v1.4.0 it is no longer just an upstream copy with a new name: the generated product, its tokens, storage, admin credentials, generator identity, default design, and command line all use FreeStack's own namespace. v1.5.0 adds comprehensive quality-of-life improvements including enhanced diagnostics, strengthened tests, and tighter version synchronization.
 
 ## Own namespace
 
@@ -38,4 +38,4 @@ pnpm freestack upgrade --target ../my-product --plan
 
 ## Release notes
 
-Full history lives in [`CHANGELOG.md`](../CHANGELOG.md); start with the `v1.4.0` section at the top.
+Full history lives in [`CHANGELOG.md`](../CHANGELOG.md); start with the `v1.5.0` section at the top (quality-of-life improvements and test coverage), followed by `v1.4.0` (FreeStack namespace and Jade theme).

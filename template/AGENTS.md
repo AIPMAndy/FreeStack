@@ -1,6 +1,6 @@
 # AGENTS.md — Engineering Rules for This FreeStack Project
 
-This project was generated with **FreeStack v1.4.0** (MIT, maintained by AIPMAndy, `https://github.com/AIPMAndy/FreeStack`). Follow these rules whenever you extend, test, or deploy it with **Codex**, **Orca**, **Claude Code**, **Antigravity**, or any other coding agent.
+This project was generated with **FreeStack v1.5.0** (MIT, maintained by AIPMAndy, `https://github.com/AIPMAndy/FreeStack`). Follow these rules whenever you extend, test, or deploy it with **Codex**, **Orca**, **Claude Code**, **Antigravity**, or any other coding agent.
 
 ## 1. Non-Negotiable Ground Rules
 

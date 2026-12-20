@@ -116,6 +116,23 @@ function doctorChecks() {
   const siteConfig = (() => { try { return readJson('template/site.config.json') } catch { return null } })()
   checks.push(check('theme', 'Default theme preset is freestack', siteConfig?.theme?.preset === 'freestack', String(siteConfig?.theme?.preset)))
 
+  // Theme definition consistency
+  let themeDefinitionFound = false
+  try {
+    const themeSrc = readText('template/src/theme.ts')
+    themeDefinitionFound = /id:\s*['"]freestack['"]/.test(themeSrc) && /label:\s*['"]FreeStack Jade['"]/.test(themeSrc)
+  } catch {}
+  checks.push(check('theme:def', 'FreeStack Jade theme defined in theme.ts', themeDefinitionFound, themeDefinitionFound ? 'found' : 'missing'))
+
+  // Documentation presence
+  const requiredDocs = ['README.md', 'README.zh-CN.md', 'START.md', 'docs/FREESTACK.md', 'docs/FREESTACK.zh-CN.md', 'ATTRIBUTION.md', 'CHANGELOG.md']
+  for (const doc of requiredDocs) {
+    checks.push(check('doc:' + doc, `Doc present: ${doc}`, existsSync(join(root, doc)), doc))
+  }
+
+  // Template AGENTS.md shipped
+  checks.push(check('template:agents', 'template/AGENTS.md ships to generated projects', existsSync(join(root, 'template/AGENTS.md')), 'template/AGENTS.md'))
+
   return { ok: checks.every(item => item.ok), checks }
 }
 

@@ -5,7 +5,7 @@
 **One wish away from a production-ready AI product on Cloudflare.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-1D1C1A?style=flat-square)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v1.4.0-0E5A4A?style=flat-square)](https://github.com/AIPMAndy/FreeStack/releases)
+[![Release](https://img.shields.io/badge/release-v1.5.0-0E5A4A?style=flat-square)](https://github.com/AIPMAndy/FreeStack/releases)
 [![Node 24 LTS+](https://img.shields.io/badge/Node-24%20LTS%2B-339933?style=flat-square)](docs/INSTALLATION.md)
 [![Cloudflare Native](https://img.shields.io/badge/Cloudflare-cf%20CLI-F38020?style=flat-square)](docs/INSTALLATION.md)
 
@@ -17,7 +17,9 @@
 
 FreeStack is an independent community MIT fork of [A7s Builder](https://github.com/A7s-AI/a7s-builder) v1.3.0, maintained by AIPMAndy. It is an agent-native product starter: hand one product idea to **Codex · Orca · Claude Code · Antigravity** and get a production-ready Cloudflare full-stack product that previews locally first.
 
-**v1.4.0 adds FreeStack's own identity:** a complete FreeStack namespace (tokens, storage, admin keys, generator id, skills), the signature **FreeStack Jade** default theme, and the `freestack` CLI (`pnpm freestack doctor`, `info`, `create`, `upgrade`). See [`docs/FREESTACK.md`](docs/FREESTACK.md).
+**v1.5.0 brings comprehensive quality-of-life improvements:** enhanced CLI diagnostics, strengthened tests, aligned documentation, refined accessibility validation, and improved developer experience across the board.
+
+**v1.4.0 added FreeStack's own identity:** a complete FreeStack namespace (tokens, storage, admin keys, generator id, skills), the signature **FreeStack Jade** default theme, and the `freestack` CLI (`pnpm freestack doctor`, `info`, `create`, `upgrade`). See [`docs/FREESTACK.md`](docs/FREESTACK.md).
 
 ## Paste this line into your coding agent
 

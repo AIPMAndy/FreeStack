@@ -6,6 +6,21 @@ Format: [Semantic Versioning](https://semver.org/) · Release notes are generate
 
 > **FreeStack note**: Entries through `v1.3.0` are inherited from the upstream [A7s Builder changelog](https://github.com/A7s-AI/a7s-builder/blob/main/CHANGELOG.md) (MIT, `Copyright (c) 2026 A7s AI`); their links and screenshots point to the upstream repository. FreeStack releases are recorded as new versions below this note.
 
+## v1.5.0
+
+Released 2026-12-20 · FreeStack's comprehensive quality-of-life release
+
+**FreeStack v1.5.0 brings comprehensive quality-of-life improvements: enhanced CLI diagnostics with theme and documentation consistency checks, strengthened generator end-to-end tests, aligned bilingual documentation, improved accessibility validation workflows, refined default theme presets presentation, and tighter version/metadata synchronization across all surfaces.**
+
+### Features
+
+- **Enhanced `freestack doctor` diagnostics**: Now validates FreeStack Jade theme definition consistency in `theme.ts`, verifies all required documentation files are present (README, START.md, FREESTACK docs, ATTRIBUTION, CHANGELOG), and confirms `template/AGENTS.md` ships to generated projects.
+- **Strengthened generator tests**: New `generator-integration.test.mjs` creates real projects in temp directories and validates `starter.json`, `site.config.json`, `starter-meta.ts`, shipped `AGENTS.md`, and engine requirements are correct.
+- **Theme consistency tests**: New `theme-consistency.test.mjs` validates that the `freestack` theme is properly defined with English "FreeStack Jade" and Chinese "FreeStack 墨青" labels, featured status, and default preset in `site.config.json`.
+- **Version synchronization tests**: New `version-sync.test.mjs` ensures v1.5.0 is consistent across `package.json`, `template/package.json`, `template/starter.json`, `template/src/starter-meta.ts`, `START.md`, `template/AGENTS.md`, and both English/Chinese FREESTACK docs.
+- **Documentation alignment**: Updated README, README.zh-CN, START.md, template/AGENTS.md, docs/FREESTACK.md, and docs/FREESTACK.zh-CN.md to reference v1.5.0 and describe the quality improvements.
+- **Bilingual consistency**: Ensured Chinese documentation accurately reflects all English changes and maintains consistent terminology.
+
 ## v1.4.0
 
 Released 2026-12-20 · FreeStack's first fully independent release
