@@ -1,4 +1,4 @@
-/* Owner Operations & Audit Ledger · Editorial Rice-Paper (--a7s-* tokens) */
+/* Owner Operations & Audit Ledger · Editorial Rice-Paper (--fs-* tokens) */
 main.directory {
   display: block;
   margin: auto;
@@ -10,18 +10,18 @@ main.directory {
 .directory input {
   min-height: 40px; padding: 8px 13px; border-radius: 10px;
   color: inherit; font: inherit; min-width: 0; flex: 1;
-  background: var(--a7s-surface); border: 1px solid var(--a7s-hairline);
+  background: var(--fs-surface); border: 1px solid var(--fs-hairline);
 }
 dialog.dir-modal form { display: grid; gap: 14px; margin-top: 12px; }
-dialog.dir-modal label { display: grid; gap: 6px; font-size: 13px; color: var(--a7s-ink-muted); }
-dialog.dir-modal label input, dialog.dir-modal label select { width: 100%; background: var(--a7s-paper); border: 1px solid var(--a7s-hairline); border-radius: 10px; padding: 9px 12px; font-size: 15px; color: inherit; font-family: inherit; }
-.directory input:focus { outline: none; border-color: var(--a7s-seal); }
+dialog.dir-modal label { display: grid; gap: 6px; font-size: 13px; color: var(--fs-ink-muted); }
+dialog.dir-modal label input, dialog.dir-modal label select { width: 100%; background: var(--fs-paper); border: 1px solid var(--fs-hairline); border-radius: 10px; padding: 9px 12px; font-size: 15px; color: inherit; font-family: inherit; }
+.directory input:focus { outline: none; border-color: var(--fs-seal); }
 .directory button { min-height: 38px; }
 
 /* Printed Ledger List (Frameless Horizontal Rules) */
 .directory #results:not(:empty) {
-  border-top: 1.5px solid var(--a7s-ink);
-  border-bottom: 1px solid var(--a7s-hairline-strong);
+  border-top: 1.5px solid var(--fs-ink);
+  border-bottom: 1px solid var(--fs-hairline-strong);
 }
 .directory article {
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
@@ -29,36 +29,36 @@ dialog.dir-modal label input, dialog.dir-modal label select { width: 100%; backg
   box-shadow: none; overflow-wrap: anywhere;
   transition: background-color .15s ease;
 }
-.directory article + article { border-top: 1px solid var(--a7s-hairline); }
-.directory article:hover { background: var(--a7s-wash); }
+.directory article + article { border-top: 1px solid var(--fs-hairline); }
+.directory article:hover { background: var(--fs-wash); }
 .directory article > div:last-child { text-align: right; flex: none; max-width: 50%; }
-.directory article strong { font-weight: 600; color: var(--a7s-ink); }
+.directory article strong { font-weight: 600; color: var(--fs-ink); }
 .directory article small, .directory .amount { display: block; margin: 4px 0; font-variant-numeric: tabular-nums; }
-.directory .amount { font-family: var(--a7s-serif); font-size: 18px; font-weight: 600; }
+.directory .amount { font-family: var(--fs-serif); font-size: 18px; font-weight: 600; }
 .directory .dir-actions { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-top: 6px; }
-.directory article button { width: auto; font-size: 13px; color: var(--a7s-ink-muted); padding: 4px 9px; min-height: 32px; }
-.directory article button:hover { color: var(--a7s-ink); }
+.directory article button { width: auto; font-size: 13px; color: var(--fs-ink-muted); padding: 4px 9px; min-height: 32px; }
+.directory article button:hover { color: var(--fs-ink); }
 .directory article button.dir-danger {
-  color: var(--a7s-seal-text);
-  border: 1px solid color-mix(in srgb, var(--a7s-seal) 32%, transparent);
+  color: var(--fs-seal-text);
+  border: 1px solid color-mix(in srgb, var(--fs-seal) 32%, transparent);
 }
 .directory article button.dir-danger:hover {
-  background: var(--a7s-seal-soft);
-  border-color: var(--a7s-seal);
+  background: var(--fs-seal-soft);
+  border-color: var(--fs-seal);
 }
 .directory .row { margin-top: 24px; }
 
 /* Restrained Confirmation Dialog for Audited Operations */
 .dir-modal .dir-modal-warn {
-  padding: 10px 13px; background: var(--a7s-seal-soft);
-  border-left: 2px solid var(--a7s-seal); border-radius: 0 8px 8px 0;
-  color: var(--a7s-seal-text); font-size: 13px; line-height: 1.55;
+  padding: 10px 13px; background: var(--fs-seal-soft);
+  border-left: 2px solid var(--fs-seal); border-radius: 0 8px 8px 0;
+  color: var(--fs-seal-text); font-size: 13px; line-height: 1.55;
 }
 .dir-modal .dir-modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
 .dir-modal .dir-confirm-danger {
-  background: var(--a7s-seal); color: #FAF8F3; padding: 9px 18px; border-radius: 999px; font-weight: 560;
+  background: var(--fs-seal); color: #FAF8F3; padding: 9px 18px; border-radius: 999px; font-weight: 560;
 }
-.dir-modal .dir-confirm-danger:hover { opacity: .9; background: var(--a7s-seal); }
+.dir-modal .dir-confirm-danger:hover { opacity: .9; background: var(--fs-seal); }
 
 @media (max-width: 720px) {
   main.directory { padding: 28px 16px 56px; }

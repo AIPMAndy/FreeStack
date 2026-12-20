@@ -516,7 +516,7 @@ test('failed rotation preserves active and pending private files, removes tempor
   await run({}, () => {})
   assert.deepEqual(await privateJson(app, active), next)
   await assert.rejects(stat(pending), { code: 'ENOENT' })
-  await rename(join(root, '.a7s-builder-owner'), join(root, '.a7s-starter-owner'))
+  await rename(join(root, '.freestack-owner'), join(root, '.a7s-starter-owner'))
   const reused = await run({}, args => {
     const json = JSON.parse(readFileSync(args[args.indexOf('--secrets-file') + 1], 'utf8'))
     assert.equal(json.MEDIA_OWNER_LOGIN_HASH, createHash('sha256').update(next.code).digest('hex'))
@@ -554,7 +554,7 @@ test('Windows validates protected ACLs and rejects shared input, pending, active
   await rm(pending)
   widen(credential)
   await assert.rejects(run(), /private ACL/)
-  await rename(join(root, '.a7s-builder-owner'), join(root, '.a7s-starter-owner'))
+  await rename(join(root, '.freestack-owner'), join(root, '.a7s-starter-owner'))
   await assert.rejects(run(), /private ACL/)
   widen(dirname(credential))
   await assert.rejects(run(), /private ACL/)

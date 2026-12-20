@@ -15,7 +15,7 @@
 
 ## 增量安装与本地验证
 
-回到 `a7s-builder` 目录执行（先 `--plan` 核对，自动保留你已定制的首页 `src/routes/index.tsx`）：
+回到 `freestack` 目录执行（先 `--plan` 核对，自动保留你已定制的首页 `src/routes/index.tsx`）：
 
 ```sh
 pnpm create:starter --target ../my-agent-product --add sandbox --plan

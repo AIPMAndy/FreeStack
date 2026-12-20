@@ -6,7 +6,7 @@ function stripSensitiveEnv(sourceEnv) {
     if (
       key === 'A7S_STATS_API_KEY' ||
       key === 'A7S_SECRET_KEY' ||
-      key === 'A7S_ADMIN_AGENT_KEY' ||
+      key === 'FREESTACK_ADMIN_AGENT_KEY' ||
       /^A7S_.*(?:KEY|TOKEN|SECRET)$/i.test(key)
     ) {
       continue

@@ -18,7 +18,7 @@ const { values } = parseArgs({
 
 const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', '.cloudflare', 'test-results', 'playwright-report', '__pycache__'])
 const TEXT_EXT_RE = /\.(?:ts|tsx|js|jsx|mjs|cjs|json|jsonc|toml|yaml|yml|css|html|md|sql|txt)$/i
-const IMMUTABLE_COMMERCE_MIGRATION_RE = /^commerce\/migrations\/00(?:0[1-9]|1[0-2])_[^/]+\.sql$/
+const IMMUTABLE_COMMERCE_MIGRATION_RE = /^commerce\/migrations\/00(?:0[1-9]|1[0-3])_[^/]+\.sql$/
 const FORBIDDEN_LEGACY_CF_FILES = new Set(['wrangler' + '.toml', 'wrangler' + '.jsonc', 'wrangler' + '.json'])
 const FORBIDDEN_LEGACY_CLI_NAME = 'wran' + 'gler'
 const VERIFIED_STATIC_HTML_ROUTES = new Set([
@@ -33,7 +33,7 @@ const HIGH_CONFIDENCE_SECRET_PATTERNS = [
   { id: 'aws-access-key', regex: /\bAKIA[0-9A-Z]{16}\b/, message: 'Hardcoded AWS access key ID detected.' },
   { id: 'github-pat', regex: /\b(?:ghp|gho|ghu|ghs)_[A-Za-z0-9]{30,}\b/, message: 'Hardcoded GitHub token detected.' },
   { id: 'a7s-server-key-in-client', regex: /\ba7s_sk_[A-Za-z0-9_-]{12,}\b/, message: 'Server-only A7s secret key (a7s_sk_*) detected in repository file.' },
-  { id: 'a7s-admin-agent-key', regex: /\ba7s_adm_[A-Za-z0-9_-]{32,}\b/, message: 'Admin Agent bearer key (a7s_adm_*) detected in repository file.' },
+  { id: 'a7s-admin-agent-key', regex: /\bfs_adm_[A-Za-z0-9_-]{32,}\b/, message: 'Admin Agent bearer key (fs_adm_*) detected in repository file.' },
 ]
 
 function probeGitContext(rootDir) {
@@ -287,7 +287,7 @@ function checkImmutableMigrations(rootDir, findings) {
             severity: 'HIGH',
             rule: 'immutable-commerce-migration',
             file: candidate,
-            message: 'Historical Commerce migration 0001..0012 was modified, renamed, or removed. Add new custom tables under app-migrations/ instead.',
+            message: 'Historical Commerce migration 0001..0013 was modified, renamed, or removed. Add new custom tables under app-migrations/ instead.',
           })
         }
       }

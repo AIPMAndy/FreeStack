@@ -144,7 +144,7 @@ export async function checkStarterUpdates(options: {
       headers: {
         Accept: 'application/vnd.github+json',
         'X-GitHub-Api-Version': '2022-11-28',
-        'User-Agent': 'a7s-builder-updates',
+        'User-Agent': 'freestack-updates',
       },
     })
     if (!res.ok) {

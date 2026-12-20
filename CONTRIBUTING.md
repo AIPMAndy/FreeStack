@@ -19,7 +19,7 @@ Thank you for helping make **FreeStack** better! · 感谢你为 **FreeStack** �
    - All tooling, templates, tests, and scripts must use the pinned official **`cf` CLI** (`cf@1.0.0`) and `cloudflare.config.ts`.
    - **Never** add `wrangler` to dependencies, lockfiles, scripts, or generated output, and **never** commit `wrangler.toml` or `wrangler.jsonc`.
 3. **Runtime Version**: Target **Node.js 24 LTS+** (`>=24.0.0`, compatible with Node 26 LTS) and `pnpm 10.34.5`.
-4. **Design Tokens (`--a7s-*`)**: Keep all CSS custom properties strictly under the `--a7s-*` namespace and preserve both Light (warm rice paper `#FAF8F3` + vermilion seal `#8F2429`) and Dark (obsidian inkstone `#141311` + `#C94A4E`) themes.
+4. **Design Tokens (`--fs-*`)**: Keep all CSS custom properties strictly under the `--fs-*` namespace and preserve both Light (warm rice paper `#FAF8F3` + vermilion seal `#8F2429`) and Dark (obsidian inkstone `#141311` + `#C94A4E`) themes.
 5. **Protect Existing Commerce Migrations**: Never rewrite existing numbered SQL files in `modules/commerce/commerce/migrations/0001..0008`.
 6. **Secret & Privacy Hygiene**: Never commit API keys, webhook secrets, personal local paths, real cloud resource IDs, or unstripped image EXIF/XMP metadata.
 
@@ -69,7 +69,7 @@ pnpm create:starter --target /tmp/fs-pr-check --preset launch-assistant --add ma
    - 全仓统一使用锁定版本官方 `cf` CLI（`cf@1.0.0`）与 `cloudflare.config.ts`。
    - **严禁**在依赖、lockfile、脚本或生成产物中引入 `wrangler`，也不要提交 `wrangler.toml` / `wrangler.jsonc`。
 3. **运行时要求**：**Node.js 24 LTS+**（兼容 Node 26 LTS，`>=24.0.0`）与 `pnpm 10.34.5`。
-4. **设计令牌规范（`--a7s-*`）**：所有 CSS 变量统一使用 `--a7s-*` 命名空间，保持浅色暖白宣纸（`#FAF8F3` + `#8F2429`）与深色黑曜研墨（`#141311` + `#C94A4E`）双主题一致。
+4. **设计令牌规范（`--fs-*`）**：所有 CSS 变量统一使用 `--fs-*` 命名空间，保持浅色暖白宣纸（`#FAF8F3` + `#8F2429`）与深色黑曜研墨（`#141311` + `#C94A4E`）双主题一致。
 5. **保护账本迁移链**：切勿改写既有编号迁移 `modules/commerce/commerce/migrations/0001..0008`。
 6. **密钥与隐私红线**：切勿在代码、Issue 或 PR 中粘贴真实 API Key、Webhook 密钥、本机个人路径、真实云端资源 ID 或带 EXIF/XMP 元数据的图片。
 

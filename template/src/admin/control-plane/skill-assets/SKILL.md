@@ -1,5 +1,5 @@
 ---
-name: a7s-site-admin
+name: freestack-site-admin
 description: Operate a deployed FreeStack site safely through its capability-pruned Site Admin Control Plane (REST RPC, Streamable HTTP MCP, and zero-dependency CLI).
 ---
 
@@ -9,12 +9,12 @@ Use this skill to inspect operational health, answer customer support inquiries,
 
 ## 1. Credential Storage & Site Binding
 
-1. Create an Admin Agent and issue a one-time `a7s_adm_*` key from the site's human-only console at `/admin/agents`.
-2. Never pass `a7s_adm_*` keys as command-line arguments, commit them to git, or paste them into logs.
-3. Bind a site via `stdin` (verified against `/api/owner/agent/operations` before saving with `0600` permissions in `~/.a7s-builder/admin-sites.json`):
+1. Create an Admin Agent and issue a one-time `fs_adm_*` key from the site's human-only console at `/admin/agents`.
+2. Never pass `fs_adm_*` keys as command-line arguments, commit them to git, or paste them into logs.
+3. Bind a site via `stdin` (verified against `/api/owner/agent/operations` before saving with `0600` permissions in `~/.freestack/admin-sites.json`):
 
 ```sh
-printf '%s\n' "$A7S_ADMIN_AGENT_KEY" | node admin-client.mjs add <site-slug> https://<your-site-domain>
+printf '%s\n' "$FREESTACK_ADMIN_AGENT_KEY" | node admin-client.mjs add <site-slug> https://<your-site-domain>
 ```
 
 4. Always confirm the `<site-slug>` and origin match the intended site before running any write operation.

@@ -15,7 +15,7 @@ The optional `sandbox` module delivers a typed, caller-side isolated execution c
 
 ## Install or Add Incrementally
 
-Run from your `a7s-builder` checkout (always preview with `--plan` first; customized `src/routes/index.tsx` is preserved):
+Run from your `freestack` checkout (always preview with `--plan` first; customized `src/routes/index.tsx` is preserved):
 
 ```sh
 pnpm create:starter --target ../my-agent-product --add sandbox --plan

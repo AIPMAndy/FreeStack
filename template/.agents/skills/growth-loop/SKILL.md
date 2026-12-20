@@ -16,7 +16,7 @@ Use this skill when the user wants to understand real user behavior, inspect AI 
 ## 2. Gather Real Behavioral Evidence
 
 - **Official A7s Remote MCP (`https://a7s.ai/mcp`)**: Query verified traffic, human vs. AI crawler separation, AI referral sources, landing/checkout conversion funnels, and custom events.
-- **Local Site Setup & CMO Commands** (run from your `a7s-builder` repository checkout):
+- **Local Site Setup & CMO Commands** (run from your `freestack` repository checkout):
   ```sh
   # Configure or inspect A7s Analytics for an authorized domain
   pnpm growth site --target /path/to/this-project

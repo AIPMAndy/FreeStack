@@ -646,7 +646,7 @@ test('LHF-01 stdio bridge processes concurrent in-flight lines without head-of-l
   const dir = mkdtempSync(join(tmpdir(), 'a7s-admin-store-test-'))
   t.after(() => rmSync(dir, { recursive: true, force: true }))
   const storePath = join(dir, 'sites.json')
-  writeFileSync(storePath, JSON.stringify({ version: 1, sites: { demo: { origin: 'https://demo.example.test', key: 'a7s_adm_' + 'A'.repeat(43) } } }), { mode: 0o600 })
+  writeFileSync(storePath, JSON.stringify({ version: 1, sites: { demo: { origin: 'https://demo.example.test', key: 'fs_adm_' + 'A'.repeat(43) } } }), { mode: 0o600 })
 
   const receipt = await callOperation('demo', 'users.credits.adjust', {
     input: { accountId: 'a', delta: 10, reason: 'test' },

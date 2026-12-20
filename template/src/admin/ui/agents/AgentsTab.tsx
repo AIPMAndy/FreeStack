@@ -379,8 +379,8 @@ export function AgentsTab() {
           title={zh ? '尚未创建任何 Admin Agent' : 'No Admin Agents Yet'}
           description={
             zh
-              ? '创建一个权限受限的服务账号（例如只读增长分析师或受审批护栏保护的客服助手），签发独立的 a7s_adm_ 密钥。'
-              : 'Create a scoped service account (for example, a read-only growth analyst or a guarded support agent) to issue an a7s_adm_ key.'
+              ? '创建一个权限受限的服务账号（例如只读增长分析师或受审批护栏保护的客服助手），签发独立的 fs_adm_ 密钥。'
+              : 'Create a scoped service account (for example, a read-only growth analyst or a guarded support agent) to issue an fs_adm_ key.'
           }
           action={
             <Button type="button" size="sm" className="gap-1.5" onClick={openCreateSheet}>
@@ -589,9 +589,9 @@ export function AgentsTab() {
                     <CardTitle className="text-base">{zh ? 'API 密钥（仅存储哈希）' : 'API Keys (Hash-Only)'}</CardTitle>
                     <CardDescription>
                       {zh ? (
-                        <>以 <code className="font-mono">a7s_adm_</code> 为前缀的 Bearer 凭据，明文仅在签发时展示一次。</>
+                        <>以 <code className="font-mono">fs_adm_</code> 为前缀的 Bearer 凭据，明文仅在签发时展示一次。</>
                       ) : (
-                        <>Bearer credentials prefixed with <code className="font-mono">a7s_adm_</code>. Plaintext is shown once at issuance.</>
+                        <>Bearer credentials prefixed with <code className="font-mono">fs_adm_</code>. Plaintext is shown once at issuance.</>
                       )}
                     </CardDescription>
                   </div>
@@ -996,8 +996,8 @@ export function AgentsTab() {
             <DialogTitle>{zh ? '签发 Admin Agent API 密钥' : 'Issue Admin Agent Key'}</DialogTitle>
             <DialogDescription>
               {zh
-                ? `为「${issueDialogAgent?.name ?? ''}」创建仅存储哈希的 a7s_adm_ 凭据。`
-                : `Create a hash-only a7s_adm_ credential for ${issueDialogAgent?.name}.`}
+                ? `为「${issueDialogAgent?.name ?? ''}」创建仅存储哈希的 fs_adm_ 凭据。`
+                : `Create a hash-only fs_adm_ credential for ${issueDialogAgent?.name}.`}
             </DialogDescription>
           </DialogHeader>
           <form

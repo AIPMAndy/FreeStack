@@ -116,7 +116,7 @@ function buildMcpToolDefinition(spec: ErasedAdminOperationSpec): Record<string, 
 
 /**
  * Zero-dependency Streamable HTTP MCP (2025-11-25) endpoint for Site Admin Agents (`POST /api/owner/agent/mcp`).
- * - Strictly Bearer-only (`a7s_adm_*`): never accepts browser cookies.
+ * - Strictly Bearer-only (`fs_adm_*`): never accepts browser cookies.
  * - Rejects cross-origin `Origin` headers (403) and non-POST methods (405 Allow: POST).
  * - Dynamically prunes `tools/list` to the authenticated Agent's capabilities and never exposes `human_only` operations.
  * - Read `tools/call` stays within <= 2 D1 round-trips (RTT #1 folded auth+env+rate batch, RTT #2 domain read).
@@ -146,7 +146,7 @@ export async function handleAdminMcpRequest(options: {
   // Strictly Bearer-only: reject missing Authorization immediately with WWW-Authenticate (never accept Cookie).
   if (!request.headers.get('Authorization')) {
     return mcpJson(
-      { error: 'unauthorized', message: 'Bearer a7s_adm_ Admin Agent key required.' },
+      { error: 'unauthorized', message: 'Bearer fs_adm_ Admin Agent key required.' },
       401,
       { 'WWW-Authenticate': 'Bearer realm="a7s-admin"' },
     )

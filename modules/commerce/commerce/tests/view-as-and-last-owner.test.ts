@@ -180,7 +180,7 @@ test('View-As start guards: human-only (Agent/Bearer 403), capability 403, root 
     const res = await handleAdminApiRequest({
       request: new Request(origin + path, {
         method,
-        headers: { ...adminHeaders(superAdmin.cookie), Authorization: 'Bearer a7s_adm_fake_key_1234567890' },
+        headers: { ...adminHeaders(superAdmin.cookie), Authorization: 'Bearer fs_adm_fake_key_1234567890' },
         ...(method === 'POST' ? { body: JSON.stringify({ targetUserId: target.context.userId, reason: 'agent probe attempt' }) } : {}),
       }),
       env: currentAdminEnv as never,

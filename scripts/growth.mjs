@@ -39,7 +39,7 @@ try {
       case 'read-event': result = await readEvent(config, process.env.A7S_STATS_API_KEY); break
       case 'cmo':
         result = await runCmo(config, process.env.A7S_STATS_API_KEY, fetch, new Date(), {
-          adminAgentKey: process.env.A7S_ADMIN_AGENT_KEY,
+          adminAgentKey: process.env.FREESTACK_ADMIN_AGENT_KEY,
         })
         break
       case 'preview': result = prepareDraft(target, config); break

@@ -15,6 +15,7 @@ export const THEME_PRESET_IDS = [
   ...CURATED_DESIGN_IDS,
   'design-md',
   'editorial-paper',
+  'freestack',
 ] as const
 
 export type CuratedDesignId = (typeof CURATED_DESIGN_IDS)[number]
@@ -374,6 +375,29 @@ export const THEME_PRESETS: readonly ThemePresetMeta[] = [
       dark: { bg: '#141311', surface: '#23211D', primary: '#F2EFE9', fg: '#F2EFE9', onPrimary: '#141311' },
     },
   },
+  {
+    id: 'freestack',
+    label: 'FreeStack Jade',
+    labelZh: 'FreeStack 墨青',
+    tagline: 'Mist-white canvas, deep jade ink, warm amber seal, and crisp 8px controls — FreeStack’s own signature preset',
+    taglineZh: '雾白底面、深墨青主色、暖琥珀印记与利落 8px 按键，FreeStack 自有的默认设计语言',
+    category: 'devtools',
+    archetype: 'swiss-grid',
+    signatureMode: 'light',
+    defaultMode: 'system',
+    radius: '10px',
+    cardRadius: '12px',
+    buttonRadius: '8px',
+    headingWeight: 600,
+    signatureTraits: '10px · Jade Ink · Swiss Precision',
+    signatureTraitsZh: '10px 墨青 · 瑞士精度 · 雾白',
+    fontCharacter: 'sans',
+    featured: true,
+    swatches: {
+      light: { bg: '#F5F7F4', surface: '#FFFFFF', primary: '#0E5A4A', fg: '#12201B', onPrimary: '#FFFFFF' },
+      dark: { bg: '#0B1411', surface: '#121E19', primary: '#5ED3B3', fg: '#E8F1EC', onPrimary: '#07130F' },
+    },
+  },
 ] as const
 
 export const FEATURED_THEME_PRESETS: readonly ThemePresetMeta[] = THEME_PRESETS.filter(
@@ -386,12 +410,12 @@ const DARK_DEFAULT_PRESETS = new Set<string>(
 )
 const MODE_SET = new Set<string>(['system', 'light', 'dark'])
 
-export const THEME_MODE_STORAGE_KEY = 'a7s.theme.mode'
-export const THEME_PREVIEW_PRESET_KEY = 'a7s.theme.preview_preset'
-export const THEME_PREVIEW_BASE_KEY = 'a7s.theme.preview_base'
+export const THEME_MODE_STORAGE_KEY = 'freestack.theme.mode'
+export const THEME_PREVIEW_PRESET_KEY = 'freestack.theme.preview_preset'
+export const THEME_PREVIEW_BASE_KEY = 'freestack.theme.preview_base'
 export const THEME_PRESET_STORAGE_KEY = THEME_PREVIEW_PRESET_KEY
-export const THEME_MODE_COOKIE = 'a7s_theme_mode'
-export const THEME_PRESET_COOKIE = 'a7s_theme_preset'
+export const THEME_MODE_COOKIE = 'freestack_theme_mode'
+export const THEME_PRESET_COOKIE = 'freestack_theme_preset'
 export const THEME_BOOTSTRAP_MARKER = '/*a7s-theme*/'
 
 export function normalizePreset(value: unknown, fallback: ThemePresetId = 'vercel'): ThemePresetId {
@@ -537,7 +561,7 @@ export function clearLocalThemePreview(): void {
   try {
     window.localStorage.removeItem(THEME_PREVIEW_PRESET_KEY)
     window.localStorage.removeItem(THEME_PREVIEW_BASE_KEY)
-    window.localStorage.removeItem('a7s.theme.preset')
+    window.localStorage.removeItem('freestack.theme.preset')
   } catch {
     // Ignore storage failures.
   }

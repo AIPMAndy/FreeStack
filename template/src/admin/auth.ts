@@ -46,7 +46,8 @@ async function signingKey(issuer: string, kid: string, get: typeof fetch) {
   if (key) return crypto.subtle.importKey('jwk', key, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify'])
 }
 
-const DEFAULT_STARTER_NAME = 'a7s-builder'
+const DEFAULT_STARTER_NAME = 'freestack'
+const LEGACY_STARTER_NAMES = new Set(['a7s-builder', 'a7s-starter'])
 const SAFE_COOKIE_PREFIX_RE = /^[a-z][a-z0-9_-]{0,23}$/
 
 function sanitizeCookiePrefix(raw: unknown): string {
@@ -67,7 +68,7 @@ function isLocalLoopback(url?: URL | null): boolean {
 }
 
 function activeStarterProjectName(): string {
-  const globalName = (globalThis as { __A7S_STARTER_NAME__?: unknown }).__A7S_STARTER_NAME__
+  const globalName = (globalThis as { __FREESTACK_STARTER_NAME__?: unknown }).__FREESTACK_STARTER_NAME__
   return typeof globalName === 'string' && globalName.trim() ? globalName.trim() : DEFAULT_STARTER_NAME
 }
 
@@ -76,7 +77,7 @@ export function accountSessionCookieName(env: AdminEnv, url?: URL | null): strin
   if (explicit) return `${explicit}_account`
   if (isLocalLoopback(url)) {
     const normalizedName = activeStarterProjectName().toLowerCase()
-    if (normalizedName && normalizedName !== DEFAULT_STARTER_NAME) {
+    if (normalizedName && normalizedName !== DEFAULT_STARTER_NAME && !LEGACY_STARTER_NAMES.has(normalizedName)) {
       const derived = sanitizeCookiePrefix(normalizedName.replace(/-/g, '_'))
       if (derived && derived !== 'starter') return `${derived}_account`
     }
@@ -231,7 +232,7 @@ export function registerAdminAgentAuthenticator(fn: AgentPrincipalAuthenticator 
 
 /**
  * Resolves the authenticated AdminPrincipal across three mutually exclusive channels:
- * 1. `Authorization: Bearer a7s_adm_*` -> delegated to the registered admin agent authenticator (NEVER falls back to cookies).
+ * 1. `Authorization: Bearer fs_adm_*` -> delegated to the registered admin agent authenticator (NEVER falls back to cookies).
  * 2. Zero-config single-owner mode (`isOwner`: Cloudflare Access RS256 or A7S_OWNER_EMAIL verified account).
  * 3. Multi-admin D1 RBAC (`starter_admin_user_roles` with active role granting `admin.access` or `*`).
  */

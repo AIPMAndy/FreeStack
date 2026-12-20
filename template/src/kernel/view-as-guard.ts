@@ -90,9 +90,9 @@ export function resolveViewAsCookiePrefix(env: ViewAsEnvLike, url?: URL | null):
   const explicit = sanitizeCookiePrefix(env.COMMERCE_COOKIE_PREFIX)
   if (explicit) return explicit
   if (url && url.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) {
-    const projectName = (globalThis as { __A7S_STARTER_NAME__?: unknown }).__A7S_STARTER_NAME__
+    const projectName = (globalThis as { __FREESTACK_STARTER_NAME__?: unknown }).__FREESTACK_STARTER_NAME__
     const normalized = typeof projectName === 'string' ? projectName.trim().toLowerCase() : ''
-    if (normalized && normalized !== 'a7s-builder') {
+    if (normalized && normalized !== 'freestack' && normalized !== 'a7s-builder' && normalized !== 'a7s-starter') {
       const derived = sanitizeCookiePrefix(normalized.replace(/-/g, '_'))
       if (derived && derived !== 'starter') return derived
     }
@@ -168,7 +168,7 @@ export async function sha256Hex(text: string): Promise<string> {
 const COOKIE_TOKEN_RE = /^v1\.([a-f0-9]{32})\.([a-f0-9]{64})$/
 
 export async function buildViewAsCookieValue(sessionId: string, secret: string): Promise<string> {
-  const hmac = await hmacHex(secret, 'a7s:view-as:v1:' + sessionId)
+  const hmac = await hmacHex(secret, 'freestack:view-as:v1:' + sessionId)
   return `v1.${sessionId}.${hmac}`
 }
 
@@ -176,7 +176,7 @@ export async function verifyViewAsCookieValue(value: string, secret: string): Pr
   const match = COOKIE_TOKEN_RE.exec(value)
   if (!match || secret.length < 32) return null
   const sessionId = match[1]!
-  const expected = await hmacHex(secret, 'a7s:view-as:v1:' + sessionId)
+  const expected = await hmacHex(secret, 'freestack:view-as:v1:' + sessionId)
   if (expected.length !== match[2]!.length) return null
   let diff = 0
   for (let i = 0; i < expected.length; i += 1) diff |= expected.charCodeAt(i) ^ match[2]!.charCodeAt(i)
@@ -516,9 +516,9 @@ export function assertNotViewAsWrite(request: Request, env: ViewAsEnvLike): void
 
 export function injectViewAsBannerIntoHtml(html: string, banner: ViewAsPublicBanner | null): string {
   const payload = JSON.stringify(banner ?? { active: false }).replaceAll('<', '\\u003c')
-  const tag = `<script id="__a7s_view_as__" type="application/json">${payload}</script>`
-  if (html.includes('id="__a7s_view_as__"')) {
-    return html.replace(/<script id="__a7s_view_as__" type="application\/json">[\s\S]*?<\/script>/, tag)
+  const tag = `<script id="__freestack_view_as__" type="application/json">${payload}</script>`
+  if (html.includes('id="__freestack_view_as__"')) {
+    return html.replace(/<script id="__freestack_view_as__" type="application\/json">[\s\S]*?<\/script>/, tag)
   }
   if (html.includes('</head>')) return html.replace('</head>', tag + '</head>')
   if (html.includes('</body>')) return html.replace('</body>', tag + '</body>')

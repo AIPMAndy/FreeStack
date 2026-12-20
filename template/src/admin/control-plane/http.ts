@@ -113,7 +113,7 @@ interface ResolvedAgentOrHumanContext {
 
 /**
  * Authenticates dual-channel endpoints (`/operations`, `/openapi`, `/execute`, `/executions`)
- * with strict zero-fallback: if `Authorization` is present, ONLY Bearer `a7s_adm_*` is accepted.
+ * with strict zero-fallback: if `Authorization` is present, ONLY Bearer `fs_adm_*` is accepted.
  */
 async function authenticateAgentOrHuman(options: {
   readonly request: Request

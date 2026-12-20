@@ -53,7 +53,7 @@ async function hmacHex(secret: string, message: string): Promise<string> {
 async function verifyCookieToken(cookieValue: string, secret: string): Promise<string | null> {
   const match = /^v1\.([a-f0-9]{32})\.([a-f0-9]{64})$/.exec(cookieValue)
   if (!match || secret.length < 32) return null
-  const expected = await hmacHex(secret, 'a7s:view-as:v1:' + match[1])
+  const expected = await hmacHex(secret, 'freestack:view-as:v1:' + match[1])
   const provided = match[2]!
   let diff = expected.length ^ provided.length
   for (let i = 0; i < Math.min(expected.length, provided.length); i += 1) {

@@ -2,7 +2,8 @@ export interface CookiePrefixEnv {
   COMMERCE_COOKIE_PREFIX?: string
 }
 
-const DEFAULT_STARTER_NAME = 'a7s-builder'
+const DEFAULT_STARTER_NAME = 'freestack'
+const LEGACY_STARTER_NAMES = new Set(['a7s-builder', 'a7s-starter'])
 const SAFE_PREFIX_RE = /^[a-z][a-z0-9_-]{0,23}$/
 
 let configuredProjectName = ''
@@ -13,7 +14,7 @@ export function setDefaultCookieProjectName(name: string): void {
 
 function activeProjectName(): string {
   if (configuredProjectName) return configuredProjectName
-  const globalName = (globalThis as { __A7S_STARTER_NAME__?: unknown }).__A7S_STARTER_NAME__
+  const globalName = (globalThis as { __FREESTACK_STARTER_NAME__?: unknown }).__FREESTACK_STARTER_NAME__
   return typeof globalName === 'string' && globalName.trim() ? globalName.trim() : DEFAULT_STARTER_NAME
 }
 
@@ -46,7 +47,7 @@ export function resolveCookiePrefix(env?: CookiePrefixEnv, url?: URL | null, pro
   if (explicit) return explicit
   if (isLocalLoopback(url)) {
     const normalizedName = projectName.trim().toLowerCase()
-    if (normalizedName && normalizedName !== DEFAULT_STARTER_NAME) {
+    if (normalizedName && normalizedName !== DEFAULT_STARTER_NAME && !LEGACY_STARTER_NAMES.has(normalizedName)) {
       const derived = sanitizeCookiePrefix(normalizedName.replace(/-/g, '_'))
       if (derived && derived !== 'starter') return derived
     }

@@ -51,7 +51,7 @@ Running `pnpm run design:use -- <slug>` (or editing root `DESIGN.md` and running
 2. **Synthesizes Dual-Mode OKLCH Tokens**: Automatically derives missing dark or light counterpart surfaces in perceptual OKLCH space while keeping `light` and `dark` backgrounds cleanly separated.
 3. **Enforces WCAG AA Contrast**: Verifies body text (`>= 7.0:1`), muted copy (`>= 4.5:1`), and primary button foreground/background (`>= 4.5:1`) across both light and dark modes.
 4. **Injection-Safe Output**: Re-serializes every color strictly from numeric OKLCH channels, allowlist-sanitizes font stacks (zero unsolicited external webfont requests), clamps corner radii (`0px`–`24px`), and emits shadows strictly from safe templates.
-5. **Keeps Status Colors Decoupled**: `--destructive`, `--success`, and `--warning` stay constant and independent of brand `--primary`, while all `--a7s-*` legacy aliases remain bound to semantic variables automatically.
+5. **Keeps Status Colors Decoupled**: `--destructive`, `--success`, and `--warning` stay constant and independent of brand `--primary`, while all `--fs-*` legacy aliases remain bound to semantic variables automatically.
 
 ---
 

@@ -5,7 +5,7 @@
 **一句话许愿，把想法做成跑在 Cloudflare 上的生产级 AI 产品。**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-1D1C1A?style=flat-square)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v1.3.0-8F2429?style=flat-square)](https://github.com/AIPMAndy/FreeStack/releases)
+[![Release](https://img.shields.io/badge/release-v1.4.0-0E5A4A?style=flat-square)](https://github.com/AIPMAndy/FreeStack/releases)
 [![Node 24 LTS+](https://img.shields.io/badge/Node-24%20LTS%2B-339933?style=flat-square)](docs/INSTALLATION.zh-CN.md)
 [![Cloudflare Native](https://img.shields.io/badge/Cloudflare-cf%20CLI-F38020?style=flat-square)](docs/INSTALLATION.zh-CN.md)
 
@@ -16,6 +16,8 @@
 ---
 
 FreeStack 是 [A7s Builder](https://github.com/A7s-AI/a7s-builder) v1.3.0 的 MIT 社区衍生版，由 AIPMAndy 维护。它是一套面向编程 Agent 的「许愿式」AI 产品脚手架：把一句产品想法交给 **Codex · Orca · Claude Code · Antigravity**，就能在 Cloudflare 上生成本机可预览、可部署的全栈产品。
+
+**v1.4.0 起换上 FreeStack 自己的完整身份：** 全链路 FreeStack 命名空间（设计变量、存储键、管理密钥、生成器 ID、技能目录）＋签名默认主题 **FreeStack 墨青**＋自有 `freestack` 命令行（`pnpm freestack doctor`、`info`、`create`、`upgrade`）。详见 [`docs/FREESTACK.zh-CN.md`](docs/FREESTACK.zh-CN.md)。
 
 ## 把这一行交给编程 Agent
 
@@ -68,6 +70,7 @@ pnpm dev
 | [`START.md`](START.md) | 给编程 Agent 的完整建站总指南（单一权威入口） |
 | [`docs/INSTALLATION.zh-CN.md`](docs/INSTALLATION.zh-CN.md) | 安装、本机预览、部署与排错 |
 | [`docs/CONFIGURATION.zh-CN.md`](docs/CONFIGURATION.zh-CN.md) | 全部环境变量、模块与配置项 |
+| [`docs/FREESTACK.zh-CN.md`](docs/FREESTACK.zh-CN.md) | FreeStack v1.4 自有标识、CLI、差异与升级兼容说明 |
 | [`guides/growth.zh-CN.md`](guides/growth.zh-CN.md) | 本地增长 CLI 与自动化 CMO 流程 |
 | [`guides/analytics-admin.zh-CN.md`](guides/analytics-admin.zh-CN.md) | 只读 `/admin` 统计面板接入 |
 | [`modules/commerce/commerce/setup.zh-CN.md`](modules/commerce/commerce/setup.zh-CN.md) | 账户、积分与支付模块接入 |
@@ -81,8 +84,10 @@ pnpm dev
 - 删除上游官方营销站、品牌视觉、二维码、创始人头像与赞助商 logo；文档与元数据统一为 FreeStack 品牌。
 - 移除全部推广 / 返利链接与赞助商权益文案；AI 与支付供应商说明改为中立的内置默认介绍。
 - 管理后台的更新检查指向本仓库 Releases；发布流程改为本仓库的手动发布说明。
-- 为保持主题、存储数据与升级工具兼容，以下内部技术标识**沿用上游**：`--a7s-*` CSS 变量、`a7s.theme.*` 与 `a7s_*` 存储键、`a7s` 分析模块、`a7s_adm_*` 管理密钥前缀、`a7s-builder` 生成器标识、技能目录名（如 `a7s-site-admin`）。它们只是兼容性标识，不代表与上游存在背书或合作关系。
-- 完整血缘、修改范围与许可声明见 [`ATTRIBUTION.md`](ATTRIBUTION.md)。
+- **自有命名空间（v1.4.0）**：生成的项目全面使用 `--fs-*` CSS 变量、`freestack.theme.*` 浏览器存储键、`fs_adm_*` 管理员密钥前缀、`freestack` 生成器标识、`freestack-site-admin` / `upgrade-freestack` 技能目录与 `~/.freestack` 本地凭据目录；升级时仍兼容读取上游的 `.a7s-builder-owner` / `.a7s-starter-owner` 凭据与旧版运行时配置密文。
+- **自有设计与 CLI（v1.4.0）**：新项目默认使用签名主题 **FreeStack 墨青**；`pnpm freestack`（含 `pnpm doctor`、`pnpm freestack info`、`pnpm freestack create`、`pnpm freestack upgrade`）成为统一命令入口。
+- **可选第三方接入**：A7s Analytics 仍以 `a7s` 模块名、`A7S_*` 环境变量与 `a7s_visitor_id` 归因字段提供，保持与其外部服务协议兼容；这些名称仅为技术集成标识，不代表与上游存在背书或合作关系。
+- 完整血缘、修改范围与许可声明见 [`ATTRIBUTION.md`](ATTRIBUTION.md)；详细差异见 [`docs/FREESTACK.zh-CN.md`](docs/FREESTACK.zh-CN.md)。
 
 ## 开源许可与反馈
 

@@ -507,9 +507,9 @@ test('mixed and legacy traffic stays out of real completion across readback, rel
   assert.equal(deliveryRead.humanEventOccurrences, 33)
 })
 
-test('CMO combines Site Admin MCP operational health, escalates goal_met on backend faults, blocks domain/key leaks, and draft strips A7S_ADMIN_AGENT_KEY', async t => {
+test('CMO combines Site Admin MCP operational health, escalates goal_met on backend faults, blocks domain/key leaks, and draft strips FREESTACK_ADMIN_AGENT_KEY', async t => {
   const fakeStatsKey = 'a7s_local_fixture_key'
-  const fakeAdminKey = 'a7s_adm_' + 'A'.repeat(43)
+  const fakeAdminKey = 'fs_adm_' + 'A'.repeat(43)
   const now = new Date('2026-12-10T10:00:00Z')
   const baseConfig = {
     read: 'authorized',
@@ -632,15 +632,15 @@ test('CMO combines Site Admin MCP operational health, escalates goal_met on back
   assert.ok(diagCodes.includes('checkout_failure_elevated'))
   assert.match(risky.proposal, /generation reliability/i)
 
-  // 5. draft.mjs subprocess env isolation must strip A7S_ADMIN_AGENT_KEY so child git/pnpm processes never read it.
+  // 5. draft.mjs subprocess env isolation must strip FREESTACK_ADMIN_AGENT_KEY so child git/pnpm processes never read it.
   const repoDir = await fixture(t)
-  const prevAdminKey = process.env.A7S_ADMIN_AGENT_KEY
+  const prevAdminKey = process.env.FREESTACK_ADMIN_AGENT_KEY
   const prevCustomToken = process.env.A7S_CUSTOM_SECRET
-  process.env.A7S_ADMIN_AGENT_KEY = fakeAdminKey
+  process.env.FREESTACK_ADMIN_AGENT_KEY = fakeAdminKey
   process.env.A7S_CUSTOM_SECRET = 'secret-should-not-leak'
   t.after(() => {
-    if (prevAdminKey === undefined) delete process.env.A7S_ADMIN_AGENT_KEY
-    else process.env.A7S_ADMIN_AGENT_KEY = prevAdminKey
+    if (prevAdminKey === undefined) delete process.env.FREESTACK_ADMIN_AGENT_KEY
+    else process.env.FREESTACK_ADMIN_AGENT_KEY = prevAdminKey
     if (prevCustomToken === undefined) delete process.env.A7S_CUSTOM_SECRET
     else process.env.A7S_CUSTOM_SECRET = prevCustomToken
   })
@@ -655,7 +655,7 @@ test('CMO combines Site Admin MCP operational health, escalates goal_met on back
     JSON.stringify({
       name: 'cmo-env-check',
       scripts: {
-        test: 'node -e "if (process.env.A7S_ADMIN_AGENT_KEY || process.env.A7S_CUSTOM_SECRET) process.exit(42)"',
+        test: 'node -e "if (process.env.FREESTACK_ADMIN_AGENT_KEY || process.env.A7S_CUSTOM_SECRET) process.exit(42)"',
       },
     }),
   )

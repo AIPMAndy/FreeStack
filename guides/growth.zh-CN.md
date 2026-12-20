@@ -42,7 +42,7 @@ pnpm growth site --target ../existing-site --decision authorize \
 
 先打开预制样例，并在本机预览进入 A7s Analytics 接入管理。获批后在隔离部署域名配置 A7s Analytics，
 用该域名在「安装」页核对公有站点键。对生成目录执行上面的授权命令，省去
-`--tag-file` 和 `--events`。若返回 `a7s_module_required`，从 `a7s-builder` 仓库根目录执行
+`--tag-file` 和 `--events`。若返回 `a7s_module_required`，从 `freestack` 仓库根目录执行
 `pnpm create:starter --target ../my-product --add a7s`，再预览与授权。
 若返回 `existing_configuration_requires_review`，按输出的字段核对原配置和获批站点，
 确认并明确编辑旧设置后再执行。禁用选项保留站点设置，便于同一个注册下次授权。

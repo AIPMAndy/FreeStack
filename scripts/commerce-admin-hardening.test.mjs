@@ -742,7 +742,7 @@ test('admin-client callOperation skips auto Idempotency-Key on read operations a
     await addSiteFromKey({
       slug: 'demo-site',
       origin: 'https://demo.example.com',
-      rawKey: 'a7s_adm_' + 'A'.repeat(43),
+      rawKey: 'fs_adm_' + 'A'.repeat(43),
       storePath,
       fetcher: fakeFetch,
     })

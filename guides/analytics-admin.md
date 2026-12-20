@@ -5,7 +5,7 @@
 ## Preview before setup
 
 The full FreeStack preset includes the `a7s` module. If your project omitted it,
-run `pnpm create:starter --target ../my-product --add a7s` from the `a7s-builder` checkout.
+run `pnpm create:starter --target ../my-product --add a7s` from the `freestack` checkout.
 The generator preserves existing files. For projects created before owner analytics,
 review and merge the `src/server.ts` and `cloudflare.config.ts` changes separately.
 

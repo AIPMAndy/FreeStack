@@ -156,7 +156,7 @@ function rate(summary) {
   return summary.humanEventOccurrences / summary.humanLandingPageviews
 }
 
-const ADMIN_AGENT_KEY_RE = /^a7s_adm_[A-Za-z0-9_-]{43}$/
+const ADMIN_AGENT_KEY_RE = /^fs_adm_[A-Za-z0-9_-]{43}$/
 
 function validateSiteAdminEndpoint(siteAdmin, domain) {
   if (!siteAdmin || typeof siteAdmin !== 'object' || Array.isArray(siteAdmin)) {

@@ -1,6 +1,6 @@
 # AGENTS.md — Engineering Rules for This FreeStack Project
 
-This project was generated with **FreeStack v1.3.0** (MIT, maintained by AIPMAndy, `https://github.com/AIPMAndy/FreeStack`). Follow these rules whenever you extend, test, or deploy it with **Codex**, **Orca**, **Claude Code**, **Antigravity**, or any other coding agent.
+This project was generated with **FreeStack v1.4.0** (MIT, maintained by AIPMAndy, `https://github.com/AIPMAndy/FreeStack`). Follow these rules whenever you extend, test, or deploy it with **Codex**, **Orca**, **Claude Code**, **Antigravity**, or any other coding agent.
 
 ## 1. Non-Negotiable Ground Rules
 
@@ -37,10 +37,10 @@ Keep domain orchestration decoupled from external vendors by using the built-in 
   - Business modules subscribe to `onUserCreated`, `onSessionIssued`, `onEmailVerified`, and `onAccountDeleted` via DIP `registerAuthLifecycleHooks()` without core auth importing downstream modules. Never auto-elevate the first registered user to an admin role.
   - Auth flows live on dedicated routes (`/sign-in`, `/sign-up`, `/forgot-password`, `/reset-password`, `/verify-email` with 60s persistent cooldown and cross-tab auto-wakeup) and the customer console runs on a shared `AppShell` across 9 `/account/*` sub-routes (`overview`, `profile` with private R2 avatars, `security`, `billing`, `credits`, `team`, `files`, `apikeys`, `redeem`).
 - **Admin Console & AI Agent Control Plane (`src/routes/admin/`, `src/admin/`)**:
-  - Full-stack RBAC-protected bilingual (English / Chinese via `a7s_admin_locale` cookie and `?lang=`) `/admin/*` console (overview, analytics, users 360 with ban duration `expiresAt` selector and role/pageSize filters, roles, permissions, orders, subscriptions, credits, redeem codes, billing reviews, D1 blog CMS, categories, waitlist, support tickets, media jobs, AI agent control plane & approvals, immutable audit log, 11-group encrypted runtime settings, and GitHub Releases updates check).
-  - External Admin Agents connect over Streamable HTTP MCP at `POST /api/owner/agent/mcp` (plus REST `/api/owner/agent/execute`, `/api/owner/agent/operations`, `/api/owner/agent/openapi`) using `Authorization: Bearer a7s_adm_*` keys issued in `/admin/agents`. Service accounts are soft-revoked only; writes require idempotency keys and write immutable audit; `human_only` capabilities and `AGENT_FORBIDDEN_SETTING_KEYS` stay browser-only.
+  - Full-stack RBAC-protected bilingual (English / Chinese via `freestack_admin_locale` cookie and `?lang=`) `/admin/*` console (overview, analytics, users 360 with ban duration `expiresAt` selector and role/pageSize filters, roles, permissions, orders, subscriptions, credits, redeem codes, billing reviews, D1 blog CMS, categories, waitlist, support tickets, media jobs, AI agent control plane & approvals, immutable audit log, 11-group encrypted runtime settings, and GitHub Releases updates check).
+  - External Admin Agents connect over Streamable HTTP MCP at `POST /api/owner/agent/mcp` (plus REST `/api/owner/agent/execute`, `/api/owner/agent/operations`, `/api/owner/agent/openapi`) using `Authorization: Bearer fs_adm_*` keys issued in `/admin/agents`. Service accounts are soft-revoked only; writes require idempotency keys and write immutable audit; `human_only` capabilities and `AGENT_FORBIDDEN_SETTING_KEYS` stay browser-only.
   - Runtime settings persist encrypted in D1 (`starter_runtime_config`) and overlay onto request-scoped `effectiveEnv` via `resolveEffectiveRuntimeEnv` (`src/admin/runtime-env.ts`) without overriding `OFFICIAL_DEMO`, non-string bindings, or protected infrastructure keys. Private React Query caches always cancel in-flight requests (`cancelQueries()`) before `removeQueries()` on principal or account space switches and cross-tab logout, with `actorId` / `viewKey(space)` scoping.
-  - Operator tooling: `a7s-site-admin` skill (`node .agents/skills/a7s-site-admin/scripts/admin-client.mjs` and concurrent `mcp-stdio-bridge.mjs`); never commit agent keys.
+  - Operator tooling: `freestack-site-admin` skill (`node .agents/skills/freestack-site-admin/scripts/admin-client.mjs` and concurrent `mcp-stdio-bridge.mjs`); never commit agent keys.
 - **Customer sign-in choice** (only when setting up Commerce accounts):
   - Ask the site owner once in their language unless they already chose a method or have sign-in configured. Explain both options before asking. Cloudflare email links need only a configured sending domain and sender on Cloudflare. Visitors open a link in their inbox. Adding Google One Tap lets visitors authorize a Google account without a password or inbox visit, but requires Google Cloud consent settings, a Web client ID and authorized HTTPS JavaScript origins.
   - Keep email available. Leave One Tap off unless expressly chosen. Preserve existing choices on upgrades.
@@ -68,7 +68,7 @@ This template ships with a modern **Tailwind v4 + OKLCH semantic token + 16 Stru
 
 - **Free Brand Customization (Zero Purple Default)**: You are **not** locked to any fixed palette. Configure `theme.preset`, `theme.designSlug`, and `theme.mode` (`system | light | dark`) in `site.config.json`, switch live in `/admin/settings` (Appearance), or run `pnpm run design:use -- <slug>` across the **82-entry pure-MIT `DESIGN.md` catalog** (`scripts/design-catalog.json`).
 - **10 Offline Zero-Purple Pure-MIT Curated Presets**: `vercel` (default — crisp monochrome precision), `apple`, `claude`, `airbnb`, `supabase`, `wise`, `ibm`, `clickhouse`, `posthog`, and `resend`, plus `editorial-paper` (automatically locked when `officialDemo: true`). Legacy preset slugs remain mapped via `LEGACY_PRESET_ALIASES`.
-- **Decoupled Semantics**: Keep brand primary (`--primary`) strictly separate from semantic status tokens (`--destructive`, `--success`, `--warning`). Backward-compatible `--a7s-*` aliases map onto the active preset automatically.
+- **Decoupled Semantics**: Keep brand primary (`--primary`) strictly separate from semantic status tokens (`--destructive`, `--success`, `--warning`). Backward-compatible `--fs-*` aliases map onto the active preset automatically.
 - **Apple HIG & Accessibility**: Preserve dual light/dark support (`prefers-color-scheme` + `[data-theme]`), 44px mobile touch targets, 16px mobile inputs, `tabular-nums` for balances/metrics, and all 8 locales (`en`, `zh`, `ja`, `ko`, `de`, `fr`, `es`, `pt`). Fonts are self-hosted OFL Latin WOFF2 binaries under `src/assets/fonts/` (licenses in `src/assets/fonts/LICENSES/`, wired in `src/styles/fonts.css`) with zero external font CDN requests; when upgrading, copy `.woff2` binaries byte-for-byte via `cp` or `copyFileSync`.
 
 ## 4. Project Skills Index (Day 2+ Modular Workflows)
@@ -81,18 +81,18 @@ Modular project skills live under `.agents/skills/` (auto-discovered by **Codex*
 | `generate-asset` | `.agents/skills/generate-asset/SKILL.md` | Generate static brand/hero/OG imagery (EvoLink MCP / API) |
 | `security-scan` | `.agents/skills/security-scan/SKILL.md` | Run deterministic + semantic pre-ship security & hygiene checks |
 | `launch-audit` | `.agents/skills/launch-audit/SKILL.md` | Five-dimension launch check (responsive, theme, SEO, perf, security) |
-| `upgrade-a7s` | `.agents/skills/upgrade-a7s/SKILL.md` | Plan and apply upstream FreeStack template upgrades cleanly |
+| `upgrade-freestack` | `.agents/skills/upgrade-freestack/SKILL.md` | Plan and apply upstream FreeStack template upgrades cleanly |
 | `add-feature` | `.agents/skills/add-feature/SKILL.md` | Add a vertical feature slice (`app_*` D1 tables, API, UI, 8-locale i18n) |
 | `deploy-cf` | `.agents/skills/deploy-cf/SKILL.md` | Interactive wrapper around deterministic `scripts/deploy.mjs` & `cf` CLI |
 | `growth-loop` | `.agents/skills/growth-loop/SKILL.md` | Close the A7s Analytics MCP + `pnpm growth` evidence-driven iteration loop |
-| `a7s-site-admin` | `.agents/skills/a7s-site-admin/SKILL.md` | Operate site admin tasks safely via Site Admin Control Plane CLI & stdio MCP bridge |
+| `freestack-site-admin` | `.agents/skills/freestack-site-admin/SKILL.md` | Operate site admin tasks safely via Site Admin Control Plane CLI & stdio MCP bridge |
 
 ## 5. Adding Modules Incrementally (`--add`)
 
-To add optional modules later without overwriting your customized `src/routes/index.tsx`, run the generator from your `a7s-builder` checkout pointing back at this directory:
+To add optional modules later without overwriting your customized `src/routes/index.tsx`, run the generator from your `freestack` checkout pointing back at this directory:
 
 ```sh
-cd /path/to/a7s-builder
+cd /path/to/freestack
 pnpm create:starter --target /path/to/this-project --add marketing --plan
 pnpm create:starter --target /path/to/this-project --add marketing
 cd /path/to/this-project

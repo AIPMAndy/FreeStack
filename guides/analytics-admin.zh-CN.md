@@ -4,7 +4,7 @@
 
 ## 先看示例，再决定是否接入
 
-FreeStack 的完整预设已包含 `a7s` 模块。若初次生成时跳过了，在 `a7s-builder` 仓库根目录执行
+FreeStack 的完整预设已包含 `a7s` 模块。若初次生成时跳过了，在 `freestack` 仓库根目录执行
 `pnpm create:starter --target ../my-product --add a7s`。
 生成器会保留已有文件。早期版本需另行检查并合入 `src/server.ts` 和 `cloudflare.config.ts` 的变更。
 

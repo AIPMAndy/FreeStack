@@ -250,7 +250,7 @@ test('resolveAdminPrincipal never falls back from Authorization Bearer to sessio
   registerAdminAgentAuthenticator(async () => null)
   const bearerReq = new Request('https://admin.example.test/api/admin/session', {
     headers: {
-      Authorization: 'Bearer a7s_adm_invalid',
+      Authorization: 'Bearer fs_adm_invalid',
       Cookie: 'starter_account=valid-token',
     },
   })

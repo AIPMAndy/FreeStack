@@ -16,7 +16,7 @@ export const MIGRATION_LEDGER_TABLES = new Set([
  * sessions, tokens, passwords, secrets, encrypted runtime config, audit trails, View-As
  * sessions, or user PII ever land on a developer workstation.
  *
- * Verified against 0001..0012 + template + media + marketing schemas: 0 foreign-key violations
+ * Verified against 0001..0013 + template + media + marketing schemas: 0 foreign-key violations
  * from any retained table into this set.
  */
 export const TIER_0_EMPTY_TABLES = new Set([

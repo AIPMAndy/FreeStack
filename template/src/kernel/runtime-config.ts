@@ -1,8 +1,10 @@
 import type { SettingFieldSchema, SettingGroupSchema } from './contracts'
 
 export const ENC_PREFIX = 'enc:v1:'
-const HKDF_SALT = 'a7s-builder-runtime-config-v1'
-const HKDF_INFO = 'a7s-builder-aes-256-gcm-key'
+const HKDF_SALT = 'freestack-runtime-config-v1'
+const HKDF_INFO = 'freestack-aes-256-gcm-key'
+const LEGACY_HKDF_SALT = 'a7s-builder-runtime-config-v1'
+const LEGACY_HKDF_INFO = 'a7s-builder-aes-256-gcm-key'
 const MASK_BULLETS = '••••••••'
 
 /**
@@ -121,7 +123,7 @@ async function secretFingerprint(secret: string): Promise<string> {
   return toBase64Url(new Uint8Array(digest))
 }
 
-export async function deriveConfigAesKey(masterSecret: string): Promise<CryptoKey> {
+async function deriveWithHkdf(masterSecret: string, salt: string, info: string, namespace: string): Promise<CryptoKey> {
   if (!masterSecret || masterSecret.length < 32) {
     throw new RuntimeConfigError(
       'master_secret_too_short',
@@ -129,7 +131,8 @@ export async function deriveConfigAesKey(masterSecret: string): Promise<CryptoKe
       503,
     )
   }
-  const cacheKey = await secretFingerprint(masterSecret)
+  const fingerprint = await secretFingerprint(masterSecret)
+  const cacheKey = namespace + ':' + fingerprint
   const existing = derivedKeyCache.get(cacheKey)
   if (existing) return existing
 
@@ -139,8 +142,8 @@ export async function deriveConfigAesKey(masterSecret: string): Promise<CryptoKe
       {
         name: 'HKDF',
         hash: 'SHA-256',
-        salt: encoder.encode(HKDF_SALT),
-        info: encoder.encode(HKDF_INFO),
+        salt: encoder.encode(salt),
+        info: encoder.encode(info),
       },
       baseKey,
       { name: 'AES-GCM', length: 256 },
@@ -154,6 +157,15 @@ export async function deriveConfigAesKey(masterSecret: string): Promise<CryptoKe
 
   derivedKeyCache.set(cacheKey, promise)
   return promise
+}
+
+export async function deriveConfigAesKey(masterSecret: string): Promise<CryptoKey> {
+  return deriveWithHkdf(masterSecret, HKDF_SALT, HKDF_INFO, 'freestack')
+}
+
+// Existing upstream-generated deployments keep readable secrets after upgrading to FreeStack.
+async function deriveLegacyConfigAesKey(masterSecret: string): Promise<CryptoKey> {
+  return deriveWithHkdf(masterSecret, LEGACY_HKDF_SALT, LEGACY_HKDF_INFO, 'legacy')
 }
 
 export async function encryptConfigValue(plaintext: string, masterSecret: string): Promise<string> {
@@ -186,7 +198,13 @@ export async function decryptConfigValue(stored: string, masterSecret: string): 
     const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, aesKey, ciphertext)
     return decoder.decode(plain)
   } catch {
-    throw new RuntimeConfigError('decryption_failed', 'Failed to decrypt runtime config secret.', 500)
+    try {
+      const legacyKey = await deriveLegacyConfigAesKey(masterSecret)
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, legacyKey, ciphertext)
+      return decoder.decode(plain)
+    } catch {
+      throw new RuntimeConfigError('decryption_failed', 'Failed to decrypt runtime config secret.', 500)
+    }
   }
 }
 

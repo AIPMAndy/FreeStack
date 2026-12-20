@@ -37,8 +37,8 @@ Your coding agent will:
 ### 1. Clone FreeStack
 
 ```sh
-git clone --depth 1 --branch main https://github.com/AIPMAndy/FreeStack.git a7s-builder
-cd a7s-builder
+git clone --depth 1 --branch main https://github.com/AIPMAndy/FreeStack.git freestack
+cd freestack
 git rev-parse HEAD
 ```
 
@@ -76,10 +76,10 @@ Open the printed local URL. Demo Mode uses prebuilt sample assets and costs **$0
 
 ### Layer 1: Adding Physical Modules Incrementally
 
-Run `create:starter` from the `a7s-builder` directory targeting your existing generated project. **Customized `src/routes/index.tsx` files are automatically preserved.**
+Run `create:starter` from the `freestack` directory targeting your existing generated project. **Customized `src/routes/index.tsx` files are automatically preserved.**
 
 ```sh
-cd /path/to/a7s-builder
+cd /path/to/freestack
 pnpm create:starter --target ../my-product --add marketing,credit-packs --plan
 pnpm create:starter --target ../my-product --add marketing,credit-packs
 cd ../my-product

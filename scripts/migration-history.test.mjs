@@ -18,7 +18,8 @@ const commerce = ['0001_identity.sql', '0002_billing.sql', '0003_dodo_portal.sql
   '0004_account_settings.sql', '0005_resources.sql', '0006_auth_and_audit.sql',
   '0007_integrity_and_verification.sql', '0008_consistency_and_hardening.sql',
   '0009_admin_platform.sql', '0010_admin_agent_control_plane.sql',
-  '0011_redeem_and_invoices.sql', '0012_disputes_signup_bonus_and_view_as.sql']
+  '0011_redeem_and_invoices.sql', '0012_disputes_signup_bonus_and_view_as.sql',
+  '0013_freestack_admin_key_prefix.sql']
 const owner = ['0001_owner_media.sql']
 const media = ['0001_media_jobs.sql']
 
@@ -64,7 +65,7 @@ test('deployment reads existing Commerce and owner migration ledgers separately,
   assert.deepEqual((await status(independent)).pending, [])
   assert.deepEqual((await status(account)).pending.map(g => g.table), ['d1_migrations'])
   const db = databases.get(account.db)
-  for (const name of [commerce[3], commerce[5], commerce[6], commerce[7], commerce[8], commerce[9], commerce[10], commerce[11]]) {
+  for (const name of [commerce[3], commerce[5], commerce[6], commerce[7], commerce[8], commerce[9], commerce[10], commerce[11], commerce[12]]) {
     db.exec(readFileSync(join(groups[0].dir, name), 'utf8'))
     db.prepare('INSERT INTO d1_migrations(name) VALUES (?)').run(name)
   }
@@ -405,5 +406,35 @@ test('deployment reads existing Commerce and owner migration ledgers separately,
       () => assertRequiredSchemaContract(runMissingObjCf, accountNoMedia, { local: true }),
       new RegExp(`commerce/migrations/0008_consistency_and_hardening\\.sql: ${escaped}`),
     )
+  }
+})
+
+test('0013 migration rebuilds Admin Agent keys/approvals with foreign keys ON and accepts fs_adm_ plus legacy a7s_adm_ prefixes', () => {
+  const db = new DatabaseSync(':memory:')
+  try {
+    db.exec('PRAGMA foreign_keys = ON')
+    for (const name of commerce) {
+      db.exec('BEGIN')
+      try {
+        db.exec(readFileSync(`modules/commerce/commerce/migrations/${name}`, 'utf8'))
+        db.exec('COMMIT')
+      } catch (error) {
+        db.exec('ROLLBACK')
+        throw error
+      }
+    }
+    assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(), [])
+    db.prepare(`INSERT INTO starter_admin_agents(id, name, capabilities_json, policy_json, created_by, created_at, updated_at)
+      VALUES ('agent-1', 'Migration Agent', '[]', '{}', 'test', 1, 1)`).run()
+    const insertKey = db.prepare(`INSERT INTO starter_admin_agent_keys(id, agent_id, label, key_hash, key_prefix, created_by, created_at)
+      VALUES (?, 'agent-1', 'Key', ?, ?, 'test', 1)`)
+    insertKey.run('key-fs', 'a'.repeat(64), 'fs_adm_abcdef')
+    insertKey.run('key-legacy', 'b'.repeat(64), 'a7s_adm_abcdef')
+    assert.throws(() => insertKey.run('key-bad', 'c'.repeat(64), 'other_adm_abcdef'), /CHECK constraint failed/)
+    assert.throws(() => db.prepare("DELETE FROM starter_admin_agent_keys WHERE id = 'key-fs'").run(), /admin_agent_key_delete_forbidden/)
+    assert.equal(db.prepare("SELECT count(*) AS n FROM sqlite_schema WHERE type = 'trigger' AND name IN ('starter_guard_admin_agent_keys_no_delete', 'starter_guard_admin_approvals_no_delete')").get().n, 2)
+    assert.equal(db.prepare("SELECT count(*) AS n FROM sqlite_schema WHERE type = 'index' AND name IN ('starter_admin_agent_keys_agent', 'starter_admin_approvals_status_created', 'starter_admin_approvals_agent_status')").get().n, 3)
+  } finally {
+    db.close()
   }
 })

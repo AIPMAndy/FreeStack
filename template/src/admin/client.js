@@ -260,11 +260,11 @@ function chart() {
     <div class="graph"><svg aria-hidden="true" viewBox="0 0 800 180" preserveAspectRatio="none">
       <defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".13"/>
       <stop offset="100%" stop-color="currentColor" stop-opacity=".01"/></linearGradient></defs>
-      <path d="M0 10H800M0 89H800M0 168H800" stroke="var(--a7s-hairline)" fill="none" stroke-dasharray="4 4"/>
+      <path d="M0 10H800M0 89H800M0 168H800" stroke="var(--fs-hairline)" fill="none" stroke-dasharray="4 4"/>
       ${fill ? `<path d="${paths[0]} L800 168H0Z" fill="url(#wash)"/>` : ''}
       ${paths.map(path => `<path d="${path}" vector-effect="non-scaling-stroke" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`).join('')}
-      <line id="guide" y1="5" y2="168" stroke="var(--a7s-ink-muted)" stroke-dasharray="3 3"/>
-      <ellipse id="dot" rx="5" ry="5" stroke="var(--a7s-paper)" stroke-width="2" fill="var(--a7s-seal)"/>
+      <line id="guide" y1="5" y2="168" stroke="var(--fs-ink-muted)" stroke-dasharray="3 3"/>
+      <ellipse id="dot" rx="5" ry="5" stroke="var(--fs-paper)" stroke-width="2" fill="var(--fs-seal)"/>
     </svg><input id="cursor" type="range" min="0" max="${days-1}" value="${days-1}" aria-label="${t.trend}">
     <div class="row">${labels.map(i => `<small>${shortDate(data[i].date)}</small>`).join('')}</div>
     </div></div><output id="reading" for="cursor"></output>`

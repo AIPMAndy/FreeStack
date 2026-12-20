@@ -96,17 +96,17 @@ export function ConnectTab() {
   ].join('\n')
 
   const skillSetupSnippet = [
-    `mkdir -p ~/.local/share/a7s-admin-skill/${siteSlug}`,
-    `curl -fsSL "${origin}/api/owner/agent/skill?file=SKILL.md" -o ~/.local/share/a7s-admin-skill/${siteSlug}/SKILL.md`,
-    `curl -fsSL "${origin}/api/owner/agent/skill?file=admin-client.mjs" -o ~/.local/share/a7s-admin-skill/${siteSlug}/admin-client.mjs`,
-    `chmod 700 ~/.local/share/a7s-admin-skill/${siteSlug}`,
+    `mkdir -p ~/.local/share/freestack-admin-skill/${siteSlug}`,
+    `curl -fsSL "${origin}/api/owner/agent/skill?file=SKILL.md" -o ~/.local/share/freestack-admin-skill/${siteSlug}/SKILL.md`,
+    `curl -fsSL "${origin}/api/owner/agent/skill?file=admin-client.mjs" -o ~/.local/share/freestack-admin-skill/${siteSlug}/admin-client.mjs`,
+    `chmod 700 ~/.local/share/freestack-admin-skill/${siteSlug}`,
     '',
     '# Verify and save key via stdin (stored with 0600 permissions; never pass keys via CLI flags)',
-    `printf '%s\\n' "$SITE_ADMIN_AGENT_KEY" | node ~/.local/share/a7s-admin-skill/${siteSlug}/admin-client.mjs add ${siteSlug} ${origin}`,
+    `printf '%s\\n' "$SITE_ADMIN_AGENT_KEY" | node ~/.local/share/freestack-admin-skill/${siteSlug}/admin-client.mjs add ${siteSlug} ${origin}`,
     '',
     '# Discover permitted operations or start a local stdio MCP bridge',
-    `node ~/.local/share/a7s-admin-skill/${siteSlug}/admin-client.mjs ops ${siteSlug}`,
-    `node ~/.local/share/a7s-admin-skill/${siteSlug}/admin-client.mjs mcp ${siteSlug}`,
+    `node ~/.local/share/freestack-admin-skill/${siteSlug}/admin-client.mjs ops ${siteSlug}`,
+    `node ~/.local/share/freestack-admin-skill/${siteSlug}/admin-client.mjs mcp ${siteSlug}`,
   ].join('\n')
 
   const rpcSnippet = [
@@ -132,9 +132,9 @@ export function ConnectTab() {
               <div className="text-sm font-semibold text-foreground">{origin}</div>
               <div className="text-xs text-muted-foreground">
                 {zh ? (
-                  <>仅接受 <code className="font-mono">a7s_adm_</code> Bearer 密钥 · 不回退 Cookie 会话 · 独立密钥槽位隔离</>
+                  <>仅接受 <code className="font-mono">fs_adm_</code> Bearer 密钥 · 不回退 Cookie 会话 · 独立密钥槽位隔离</>
                 ) : (
-                  <>Bearer-only <code className="font-mono">a7s_adm_</code> keys · Zero cookie fallback · Single-slot DB isolation</>
+                  <>Bearer-only <code className="font-mono">fs_adm_</code> keys · Zero cookie fallback · Single-slot DB isolation</>
                 )}
               </div>
             </div>
@@ -216,7 +216,7 @@ export function ConnectTab() {
           </Tabs>
           <p className="mt-3 text-xs text-muted-foreground">
             {zh
-              ? '请先在本地 shell 或密钥管理器中 export SITE_ADMIN_AGENT_KEY="a7s_adm_..."，切勿把明文密钥硬编码提交到代码仓库。'
+              ? '请先在本地 shell 或密钥管理器中 export SITE_ADMIN_AGENT_KEY="fs_adm_..."，切勿把明文密钥硬编码提交到代码仓库。'
               : 'Export SITE_ADMIN_AGENT_KEY in your local shell or secret manager instead of hardcoding plaintext tokens in config files.'}
           </p>
         </CardContent>

@@ -30,7 +30,7 @@ This repository is **FreeStack** (MIT, maintained by AIPMAndy). These instructio
   - AI providers: `template/src/media/ai/registry.ts` (`ProviderRegistry`)
   - Payments: `modules/commerce/src/commerce/providers/` (`registerPaymentProvider` / `registerProviderPolicy`)
   - Mail: `modules/commerce/src/commerce/mail/` (`MailProvider`, Cloudflare Email Service default)
-- **Design System**: All UI tokens must use the `--a7s-*` namespace (light warm rice paper `#FAF8F3` + `#8F2429`; dark obsidian inkstone `#141311` + `#C94A4E`).
+- **Design System**: All UI tokens must use the `--fs-*` namespace (light warm rice paper `#FAF8F3` + `#8F2429`; dark obsidian inkstone `#141311` + `#C94A4E`).
 
 ## 2. Canonical Documentation Rules
 

@@ -75,7 +75,7 @@ async function inspect(target) {
   const framework = deps.next ? 'Next.js' : deps['@tanstack/react-start'] ? 'TanStack Start'
     : deps.astro ? 'Astro' : deps.nuxt ? 'Nuxt' : deps['@sveltejs/kit'] ? 'SvelteKit'
       : deps.vite ? 'Vite' : (await stat(join(root, 'index.html')))?.isFile() ? 'Static HTML' : 'Existing project'
-  const starter = ['a7s-builder', 'a7s-starter'].includes(jsonObject(await contents(await localFile(root, 'starter.json')))?.generator)
+  const starter = ['freestack', 'a7s-builder', 'a7s-starter'].includes(jsonObject(await contents(await localFile(root, 'starter.json')))?.generator)
   const analytics = new Set()
   const mounts = []
   const usages = []

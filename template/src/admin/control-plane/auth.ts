@@ -380,7 +380,7 @@ function scheduleLastUsedTouch(
 }
 
 /**
- * Authenticates an `Authorization: Bearer a7s_adm_*` credential in a single D1 `db.batch()` round-trip (RTT #1):
+ * Authenticates an `Authorization: Bearer fs_adm_*` credential in a single D1 `db.batch()` round-trip (RTT #1):
  * - Enforces single-slot `starter_environment` isolation.
  * - Verifies hash-only key, active agent (not soft-disabled), non-revoked, non-expired.
  * - Folds read-bucket rate limiting into RTT #1 while guarding `key_hash` inserts with `WHERE EXISTS (valid active key)`
@@ -402,7 +402,7 @@ export async function authenticateAdminAgent(
 
   const rawToken = extractBearerToken(request)
   if (!isValidAdminAgentKeyFormat(rawToken)) {
-    throw new AdminOperationError('invalid_admin_key', 'Valid Bearer a7s_adm_ key is required.', 401)
+    throw new AdminOperationError('invalid_admin_key', 'Valid Bearer fs_adm_ key is required.', 401)
   }
 
   const { db, environment, origin, secret } = validateEnvOriginAndMode(request, env)
@@ -545,7 +545,7 @@ export async function authenticateAdminAgent(
 }
 
 /**
- * Registers the `a7s_adm_*` Bearer authenticator with `template/src/admin/auth.ts`
+ * Registers the `fs_adm_*` Bearer authenticator with `template/src/admin/auth.ts`
  * while preserving strict zero-fallback semantics (invalid Authorization never falls back to cookies).
  */
 export function installAdminAgentAuthenticator(): void {

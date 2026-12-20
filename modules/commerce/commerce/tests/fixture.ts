@@ -15,6 +15,7 @@ const adminPlatform = readFileSync(new URL('../migrations/0009_admin_platform.sq
 const adminAgentControlPlane = readFileSync(new URL('../migrations/0010_admin_agent_control_plane.sql', import.meta.url), 'utf8')
 const redeemAndInvoices = readFileSync(new URL('../migrations/0011_redeem_and_invoices.sql', import.meta.url), 'utf8')
 const disputesSignupBonusViewAs = readFileSync(new URL('../migrations/0012_disputes_signup_bonus_and_view_as.sql', import.meta.url), 'utf8')
+const freestackAdminKeyPrefix = readFileSync(new URL('../migrations/0013_freestack_admin_key_prefix.sql', import.meta.url), 'utf8')
 
 const BATCH_QUERY_KIND = Symbol('batchQueryKind')
 
@@ -41,6 +42,7 @@ export function fixture({ beforeResources = false } = {}) {
     sqlite.exec(adminAgentControlPlane)
     sqlite.exec(redeemAndInvoices)
     sqlite.exec(disputesSignupBonusViewAs)
+    sqlite.exec(freestackAdminKeyPrefix)
   }
   sqlite.prepare("INSERT INTO starter_environment VALUES (1, ?, 'test')").run(origin)
   let transaction = Promise.resolve()

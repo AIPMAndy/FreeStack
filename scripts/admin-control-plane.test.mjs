@@ -136,7 +136,7 @@ async function createAgentAndKey(ctx, payload, keyLabel = 'Primary Key') {
   })
   assert.equal(keyRes.status, 201)
   const keyData = await keyRes.json()
-  assert.match(keyData.rawKey, /^a7s_adm_[A-Za-z0-9_-]{43}$/)
+  assert.match(keyData.rawKey, /^fs_adm_[A-Za-z0-9_-]{43}$/)
   return { agent: created.agent, key: keyData.key, rawKey: keyData.rawKey }
 }
 
@@ -405,10 +405,10 @@ test('MCP protocol enforces Bearer-only, capability pruning, prompt-injection in
   assert.ok(openApi.paths['/api/admin/ops-health'])
   assert.equal(Boolean(openApi.paths['/api/admin/users/{id}/password']), false)
 
-  // 4. Forged random a7s_adm_ tokens MUST NEVER bloat starter_login_rate with per-key rows.
+  // 4. Forged random fs_adm_ tokens MUST NEVER bloat starter_login_rate with per-key rows.
   const rateRowsBefore = sqlite.prepare('SELECT COUNT(*) AS n FROM starter_login_rate').get().n
   for (let i = 0; i < 5; i += 1) {
-    const forged = `a7s_adm_${String(i).padStart(3, '0')}${'Z'.repeat(40)}`
+    const forged = `fs_adm_${String(i).padStart(3, '0')}${'Z'.repeat(40)}`
     const r = await handleOwnerControlPlaneRequest({
       request: new Request(`${origin}/api/owner/agent/mcp`, {
         method: 'POST',
@@ -786,10 +786,10 @@ test('self-hosted skill endpoint rejects path traversal and admin-client.mjs enf
   assert.equal(traversalRes.status, 404)
 
   // 2. admin-client.mjs security invariants.
-  assert.throws(() => parseFlags(['add', 'prod', origin, '--key', 'a7s_adm_x']), /Never pass API keys via CLI arguments/)
+  assert.throws(() => parseFlags(['add', 'prod', origin, '--key', 'fs_adm_x']), /Never pass API keys via CLI arguments/)
   assert.throws(() => assertSafeOrigin('http://public.example.test'), /must use https:/)
   assert.equal(assertSafeOrigin('http://localhost:8787'), 'http://localhost:8787')
-  assert.equal(redactSecrets('failed with Bearer a7s_adm_1234567890abcdef'), 'failed with Bearer a7s_adm_[REDACTED]')
+  assert.equal(redactSecrets('failed with Bearer fs_adm_1234567890abcdef'), 'failed with Bearer fs_adm_[REDACTED]')
 
   const dir = mkdtempSync(join(tmpdir(), 'a7s-admin-cli-'))
   t.after(() => rmSync(dir, { recursive: true, force: true }))

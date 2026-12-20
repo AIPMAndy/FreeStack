@@ -10,7 +10,7 @@ import { configureProjectChecks, syncModuleLock } from './project-checks.mjs'
 import { compareSemver, parseSemver } from './release/semver.mjs'
 
 const DEFAULT_ROOT = fileURLToPath(new URL('../', import.meta.url))
-const SUPPORTED_GENERATORS = new Set(['a7s-builder', 'a7s-starter'])
+const SUPPORTED_GENERATORS = new Set(['freestack', 'a7s-builder', 'a7s-starter'])
 const ALLOWED_DOT_DIRS = new Set(['.github', '.agents', '.claude'])
 const RENDER_ONLY_FILES = new Set([
   'media/render.py',
@@ -471,7 +471,7 @@ export async function planStarterUpgrade({ target: targetArg, repoRoot = DEFAULT
 
   // Brand-new files (including new numbered SQL migrations) are pure additions:
   // they never overwrite existing files, so classify them in `newFiles` and
-  // `autoUpgrade` while keeping historical migrations 0001..0011 untouched.
+  // `autoUpgrade` while keeping previously released migrations untouched.
   for (const file of [...newFilesSet]) {
     if (file.startsWith('commerce/migrations/') && file.endsWith('.sql')) {
       autoUpgradeSet.add(file)
@@ -485,7 +485,7 @@ export async function planStarterUpgrade({ target: targetArg, repoRoot = DEFAULT
     notes.push(
       `New SQL migrations (${migrationsToApply.join(', ')}) are classified in newFiles and autoUpgrade as pure additions. ` +
         'Apply them in ascending filename order together with the matching src/commerce/* runtime in the same release window, ' +
-        'and never edit or rewrite historical migrations 0001..0011.',
+        'and never edit or rewrite previously released migrations.',
     )
   }
 

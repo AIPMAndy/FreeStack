@@ -277,7 +277,7 @@ test('repository, docs, templates, and module guides link to existing files and 
   }
 })
 
-test('FreeStack branding stays consistent while internal a7s identifiers and A7s Analytics names remain intact', async () => {
+test('FreeStack branding stays consistent and optional A7s Analytics integration names remain intact', async () => {
   for (const path of ['START.md', 'template/AGENTS.md', 'template/README.md',
     'template/src/routes/__root.tsx', 'template/src/routes/index.tsx', 'template/src/routes/studio.tsx',
     'template/src/studio/ui.tsx', 'template/src/media/http.ts', 'modules/commerce/src/commerce/directory.js',

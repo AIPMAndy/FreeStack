@@ -1,11 +1,11 @@
 /**
  * Pure, dependency-free Admin locale resolution shared by server SSR and client hydration.
- * Priority: explicit `?lang` -> `a7s_admin_locale` cookie -> site defaultLocale -> document/Accept-Language -> 'en'.
+ * Priority: explicit `?lang` -> `freestack_admin_locale` cookie -> site defaultLocale -> document/Accept-Language -> 'en'.
  */
 export type AdminBootLocale = 'en' | 'zh'
 
-export const ADMIN_LOCALE_COOKIE = 'a7s_admin_locale'
-export const ADMIN_LOCALE_STORAGE_KEY = 'a7s.admin.locale'
+export const ADMIN_LOCALE_COOKIE = 'freestack_admin_locale'
+export const ADMIN_LOCALE_STORAGE_KEY = 'freestack.admin.locale'
 
 export function normalizeBootAdminLocale(raw: unknown): AdminBootLocale | null {
   if (typeof raw !== 'string') return null

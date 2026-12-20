@@ -551,7 +551,7 @@ test('SSR runtime theme hook, strict .bind() D1 queries, protected keys, SSR aut
   assert.ok(tokensCss.includes('--radius-xl: var(--radius-card);'))
   assert.ok(tokensCss.includes('--radius-2xl: var(--radius-card);'))
   assert.ok(tokensCss.includes('--color-primary-ink: var(--primary-ink);'))
-  assert.ok(tokensCss.includes('--a7s-seal-text: var(--primary-ink);'))
+  assert.ok(tokensCss.includes('--fs-seal-text: var(--primary-ink);'))
 
   // Consumer CSS & UI primitive structural unlocking checks
   const marketingCss = await readFile(join(repoRoot, 'modules/marketing/src/marketing/marketing.css'), 'utf8')
@@ -627,7 +627,7 @@ test('single-source data-theme bootstrap persists explicit system mode, resolves
   assert.equal(runWithWindow(script, {}, false).dataset.themeMode, 'dark')
 
   // Explicit 'system' in localStorage overrides site default 'dark' and resolves to OS light.
-  const sysRun = runWithWindow(script, { 'a7s.theme.mode': 'system' }, false)
+  const sysRun = runWithWindow(script, { 'freestack.theme.mode': 'system' }, false)
   assert.equal(sysRun.dataset.themeMode, 'system')
   assert.equal(sysRun.dataset.theme, 'light')
   assert.equal(sysRun.listeners.length, 1)

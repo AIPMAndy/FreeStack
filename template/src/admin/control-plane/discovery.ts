@@ -290,7 +290,7 @@ export function buildAdminOpenApiSpec(
         BearerAdminKey: {
           type: 'http',
           scheme: 'bearer',
-          bearerFormat: 'a7s_adm_<base64url>',
+          bearerFormat: 'fs_adm_<base64url>',
           description: 'Hash-only Site Admin Agent key issued from /admin/agents.',
         },
       },

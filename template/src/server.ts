@@ -1,7 +1,7 @@
 import handler from '@tanstack/react-start/server-entry'
 import { localeRedirect, pageLocales, publicHref } from './locale-paths'
 import { starter } from './starter-meta'
-;(globalThis as { __A7S_STARTER_NAME__?: string }).__A7S_STARTER_NAME__ = starter.name
+;(globalThis as { __FREESTACK_STARTER_NAME__?: string }).__FREESTACK_STARTER_NAME__ = starter.name
 import { assets, modes, resultAssets, type Asset, type StudioMode } from './catalog'
 import { installed } from './features'
 import { generateDemo } from './live-provider'

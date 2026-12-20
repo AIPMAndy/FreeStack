@@ -1,5 +1,5 @@
 ---
-name: a7s-site-admin
+name: freestack-site-admin
 description: Operate a deployed FreeStack site safely through its capability-pruned Site Admin Control Plane using the bundled zero-dependency CLI and local stdio MCP bridge.
 ---
 
@@ -9,12 +9,12 @@ Use this skill to inspect site health, audit billing ledgers, handle support and
 
 ## 1. Credential Binding (stdin Only)
 
-1. Create an Admin Agent and issue a one-time `a7s_adm_*` key from the site's human-only `/admin/agents` console.
-2. Never pass `a7s_adm_*` keys via command-line flags, commit them to git, or print them in logs.
-3. Verify and store the key via stdin (saved with `0600` permissions in `~/.a7s-builder/admin-sites.json`):
+1. Create an Admin Agent and issue a one-time `fs_adm_*` key from the site's human-only `/admin/agents` console.
+2. Never pass `fs_adm_*` keys via command-line flags, commit them to git, or print them in logs.
+3. Verify and store the key via stdin (saved with `0600` permissions in `~/.freestack/admin-sites.json`):
 
 ```sh
-printf '%s\n' "$A7S_ADMIN_AGENT_KEY" | node .agents/skills/a7s-site-admin/scripts/admin-client.mjs add <site-slug> https://<site-domain>
+printf '%s\n' "$FREESTACK_ADMIN_AGENT_KEY" | node .agents/skills/freestack-site-admin/scripts/admin-client.mjs add <site-slug> https://<site-domain>
 ```
 
 ## 2. Safety Discipline
@@ -28,21 +28,21 @@ printf '%s\n' "$A7S_ADMIN_AGENT_KEY" | node .agents/skills/a7s-site-admin/script
 
 ## 3. Commands & Local MCP Bridge
 
-Canonical scripts live at `.agents/skills/a7s-site-admin/scripts/admin-client.mjs` and `.agents/skills/a7s-site-admin/scripts/mcp-stdio-bridge.mjs` (zero third-party dependencies):
+Canonical scripts live at `.agents/skills/freestack-site-admin/scripts/admin-client.mjs` and `.agents/skills/freestack-site-admin/scripts/mcp-stdio-bridge.mjs` (zero third-party dependencies):
 
 ```sh
 # List configured sites and inspect permitted operations
-node .agents/skills/a7s-site-admin/scripts/admin-client.mjs list
-node .agents/skills/a7s-site-admin/scripts/admin-client.mjs ops <site-slug>
+node .agents/skills/freestack-site-admin/scripts/admin-client.mjs list
+node .agents/skills/freestack-site-admin/scripts/admin-client.mjs ops <site-slug>
 
 # Read operational health snapshot
-node .agents/skills/a7s-site-admin/scripts/admin-client.mjs call <site-slug> analytics.ops_health.get --input '{}'
+node .agents/skills/freestack-site-admin/scripts/admin-client.mjs call <site-slug> analytics.ops_health.get --input '{}'
 
 # Run a bounded write with explicit idempotency key
-node .agents/skills/a7s-site-admin/scripts/admin-client.mjs call <site-slug> users.credits.adjust \
+node .agents/skills/freestack-site-admin/scripts/admin-client.mjs call <site-slug> users.credits.adjust \
   --input '{"accountId":"<acc-id>","delta":100,"reason":"Service recovery credit"}' \
   --idempotency-key "credit-comp-0001"
 
 # Start local stdio MCP bridge (handles concurrent in-flight requests; stdout stays pure JSON-RPC)
-node .agents/skills/a7s-site-admin/scripts/mcp-stdio-bridge.mjs <site-slug>
+node .agents/skills/freestack-site-admin/scripts/mcp-stdio-bridge.mjs <site-slug>
 ```

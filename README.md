@@ -5,7 +5,7 @@
 **One wish away from a production-ready AI product on Cloudflare.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-1D1C1A?style=flat-square)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v1.3.0-8F2429?style=flat-square)](https://github.com/AIPMAndy/FreeStack/releases)
+[![Release](https://img.shields.io/badge/release-v1.4.0-0E5A4A?style=flat-square)](https://github.com/AIPMAndy/FreeStack/releases)
 [![Node 24 LTS+](https://img.shields.io/badge/Node-24%20LTS%2B-339933?style=flat-square)](docs/INSTALLATION.md)
 [![Cloudflare Native](https://img.shields.io/badge/Cloudflare-cf%20CLI-F38020?style=flat-square)](docs/INSTALLATION.md)
 
@@ -15,7 +15,9 @@
 
 ---
 
-FreeStack is a community MIT fork of [A7s Builder](https://github.com/A7s-AI/a7s-builder) v1.3.0, maintained by AIPMAndy. It is an agent-native product starter: hand one product idea to **Codex · Orca · Claude Code · Antigravity** and get a production-ready Cloudflare full-stack product that previews locally first.
+FreeStack is an independent community MIT fork of [A7s Builder](https://github.com/A7s-AI/a7s-builder) v1.3.0, maintained by AIPMAndy. It is an agent-native product starter: hand one product idea to **Codex · Orca · Claude Code · Antigravity** and get a production-ready Cloudflare full-stack product that previews locally first.
+
+**v1.4.0 adds FreeStack's own identity:** a complete FreeStack namespace (tokens, storage, admin keys, generator id, skills), the signature **FreeStack Jade** default theme, and the `freestack` CLI (`pnpm freestack doctor`, `info`, `create`, `upgrade`). See [`docs/FREESTACK.md`](docs/FREESTACK.md).
 
 ## Paste this line into your coding agent
 
@@ -68,6 +70,7 @@ Check that `conflicts` in the `--plan` output is empty before generating. Full s
 | [`START.md`](START.md) | The single canonical build & launch guide for coding agents |
 | [`docs/INSTALLATION.md`](docs/INSTALLATION.md) | Install, local preview, deploy, and troubleshooting |
 | [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md) | Every environment variable, module, and config knob |
+| [`docs/FREESTACK.md`](docs/FREESTACK.md) | FreeStack v1.4 identity, CLI, differences, and upgrade compatibility |
 | [`guides/growth.md`](guides/growth.md) | Local growth CLI and automated CMO workflow |
 | [`guides/analytics-admin.md`](guides/analytics-admin.md) | Read-only `/admin` analytics setup |
 | [`modules/commerce/commerce/setup.md`](modules/commerce/commerce/setup.md) | Accounts, credits, and payments module setup |
@@ -81,8 +84,10 @@ Check that `conflicts` in the `--plan` output is empty before generating. Full s
 - Removed the upstream marketing website, brand visuals, QR codes, founder portrait, and sponsor logos; docs and metadata are rebranded to FreeStack.
 - Removed all referral / affiliate links and sponsor-benefit copy; provider notes now describe the shipped built-in defaults neutrally.
 - Admin update checks point at this repository's Releases; release automation is replaced by this repo's manual release notes.
-- Internal technical identifiers stay **unchanged** for theme, storage, and upgrade compatibility: `--a7s-*` CSS variables, `a7s.theme.*` / `a7s_*` storage keys, the `a7s` analytics module, `a7s_adm_*` admin key prefix, the `a7s-builder` generator id, and skill folder names (e.g. `a7s-site-admin`). They are compatibility identifiers only and imply no endorsement or partnership with upstream.
-- Full lineage, modification scope, and license statement: [`ATTRIBUTION.md`](ATTRIBUTION.md).
+- **Own namespace (v1.4.0)**: generated projects use `--fs-*` CSS variables, `freestack.theme.*` browser storage keys, the `fs_adm_*` Admin Agent key prefix, the `freestack` generator id, `freestack-site-admin` / `upgrade-freestack` skills, and `~/.freestack` local credential state. Legacy upstream `.a7s-builder-owner` / `.a7s-starter-owner` credentials and runtime-config ciphertext stay readable during upgrades.
+- **Own design & CLI (v1.4.0)**: new projects default to the signature **FreeStack Jade** theme preset; `pnpm freestack` (or `pnpm doctor`, `pnpm freestack info`, `pnpm freestack create`, `pnpm freestack upgrade`) is the single command entry.
+- **Optional third-party integration**: A7s Analytics remains opt-in under the `a7s` module slug, `A7S_*` environment variables, and `a7s_visitor_id` attribution field, matching the external service protocol. Those names are compatibility identifiers only and imply no endorsement or partnership with upstream.
+- Full lineage, modification scope, and license statement: [`ATTRIBUTION.md`](ATTRIBUTION.md) · detailed comparison: [`docs/FREESTACK.md`](docs/FREESTACK.md).
 
 ## License & feedback
 

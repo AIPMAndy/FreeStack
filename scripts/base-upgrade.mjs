@@ -651,7 +651,7 @@ export async function checkBaseRuntimeCompatibility({ target, checkPath }) {
           missing: missingDeps.map(dep => `dependency "${dep}"`),
           guidance:
             'Target project uses an older starter base missing current UI/runtime dependencies. ' +
-            'Run `upgrade:starter --target <dir> --plan` (or invoke the `upgrade-a7s` skill) to upgrade the base starter before running `--add`.',
+            'Run `upgrade:starter --target <dir> --plan` (or invoke the `upgrade-freestack` skill) to upgrade the base starter before running `--add`.',
         })
       }
     } catch {
@@ -680,7 +680,7 @@ export async function checkBaseRuntimeCompatibility({ target, checkPath }) {
         missing: missingVite,
         guidance:
           'Target project vite.config.ts is missing the Tailwind v4 plugin or __SITE_THEME__ contract. ' +
-          'Upgrade the starter base first via `upgrade:starter --target <dir> --plan` (or `upgrade-a7s` skill) before running `--add`.',
+          'Upgrade the starter base first via `upgrade:starter --target <dir> --plan` (or `upgrade-freestack` skill) before running `--add`.',
       })
     }
   }

@@ -1,10 +1,25 @@
 # Changelog
 
-All notable user-visible changes to **A7s Builder** are documented in this file.
+All notable user-visible changes to **FreeStack** are documented in this file.
 
 Format: [Semantic Versioning](https://semver.org/) · Release notes are generated from `.changesets/` cards via `pnpm release:prepare`.
 
-> **FreeStack note**: Entries through `v1.3.0` are inherited from the upstream [A7s Builder changelog](https://github.com/A7s-AI/a7s-builder/blob/main/CHANGELOG.md) (MIT, `Copyright (c) 2026 A7s AI`); their links and screenshots point to the upstream repository. FreeStack releases are recorded as new versions above this line.
+> **FreeStack note**: Entries through `v1.3.0` are inherited from the upstream [A7s Builder changelog](https://github.com/A7s-AI/a7s-builder/blob/main/CHANGELOG.md) (MIT, `Copyright (c) 2026 A7s AI`); their links and screenshots point to the upstream repository. FreeStack releases are recorded as new versions below this note.
+
+## v1.4.0
+
+Released 2026-12-20 · FreeStack's first fully independent release
+
+**FreeStack v1.4.0 moves the project from a renamed fork to a self-owned open-source product: every visible and internal identifier now uses the FreeStack namespace, generated apps ship with the new signature Jade Ink theme, the repository gains its own `freestack` CLI, and upgrade compatibility with upstream-generated projects is preserved.**
+
+### Highlights
+
+- **Full FreeStack namespace**: CSS design tokens moved from legacy `--a7s-*` aliases to `--fs-*`; browser storage keys moved to `freestack.theme.*` / `freestack_admin_locale`; Admin Agent bearer keys now use the `fs_adm_` prefix, backed by additive migration `0013_freestack_admin_key_prefix.sql` (FK-safe rebuild that still accepts legacy `a7s_adm_` keys); skills renamed to `freestack-site-admin` and `upgrade-freestack`; local credential state moves to `~/.freestack` (legacy `.a7s-*` owner directories remain readable).
+- **New default theme — FreeStack Jade**: mist-white canvas, deep jade ink, warm amber seal, and crisp 8px controls, shipped as the default `freestack` theme preset for newly generated projects.
+- **New `freestack` CLI**: `freestack create`, `freestack upgrade`, `freestack doctor`, `freestack info`, `freestack version` wrap the existing generator and upgrade flows behind one entry point (`pnpm freestack …` also works).
+- **Generator identity**: new projects record `generator: "freestack"` in `starter.json` and `starter-meta.ts`; upgrade and add flows still accept legacy `a7s-builder` and `a7s-starter` projects.
+- **Seamless upgrades**: runtime config decryption keeps reading ciphertext written with the upstream HKDF labels; media owner setup reuses upstream `.a7s-builder-owner` / `.a7s-starter-owner` credentials.
+- **Docs**: added `docs/FREESTACK.md` and `docs/FREESTACK.zh-CN.md` describing the FreeStack differences, CLI, and compatibility guarantees. A7s Analytics remains an optional third-party integration with its original `A7S_*` / `a7s_visitor_id` protocol names.
 
 ## v1.3.0
 

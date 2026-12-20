@@ -26,25 +26,49 @@ async function existing(path) {
 }
 
 // Check each component independently, before descending or creating children.
-// Never change permissions on a user's existing folder.
-export async function privateDirectory(root, parent, host, create) {
-  let path = parent
-  for (const component of [create ? '.a7s-builder-owner' : '.a7s-starter-owner', host]) {
-    path = join(path, component)
-    let info = await existing(path)
-    if (!info && !create) return undefined
-    if (info && !info.isDirectory()) throw new Error('Use an ordinary owner directory without links or junctions.')
-    if (windows) windowsPrivate('directory', path, { create })
-    else {
-      if (!info) {
-        await mkdir(path, { mode: 0o700 })
-        info = await lstat(path)
-      }
-      checkMode(info, 0o700)
+// New installs use `.freestack-owner`; existing upstream `.a7s-builder-owner` and
+// `.a7s-starter-owner` directories remain readable so upgrades keep their credentials.
+const OWNER_DIR = '.freestack-owner'
+const LEGACY_OWNER_DIRS = ['.a7s-builder-owner', '.a7s-starter-owner']
+
+async function ensurePrivateDirectory(root, path, create) {
+  let info = await existing(path)
+  if (!info && !create) return false
+  if (info && !info.isDirectory()) throw new Error('Use an ordinary owner directory without links or junctions.')
+  if (windows) windowsPrivate('directory', path, { create })
+  else {
+    if (!info) {
+      await mkdir(path, { mode: 0o700 })
+      info = await lstat(path)
     }
-    await checkLocation(root, path)
+    checkMode(info, 0o700)
   }
-  return path
+  await checkLocation(root, path)
+  return true
+}
+
+export async function privateDirectory(root, parent, host, create) {
+  if (create) {
+    const base = join(parent, OWNER_DIR)
+    await ensurePrivateDirectory(root, base, true)
+    const hostPath = join(base, host)
+    await ensurePrivateDirectory(root, hostPath, true)
+    return hostPath
+  }
+  for (const name of [OWNER_DIR, ...LEGACY_OWNER_DIRS]) {
+    const base = join(parent, name)
+    const baseInfo = await existing(base)
+    if (!baseInfo) continue
+    if (!baseInfo.isDirectory()) throw new Error('Use an ordinary owner directory without links or junctions.')
+    const hostPath = join(base, host)
+    const hostInfo = await existing(hostPath)
+    if (!hostInfo) continue
+    if (!hostInfo.isDirectory()) throw new Error('Use an ordinary owner directory without links or junctions.')
+    await ensurePrivateDirectory(root, base, false)
+    await ensurePrivateDirectory(root, hostPath, false)
+    return hostPath
+  }
+  return undefined
 }
 
 function checkFile(info) {

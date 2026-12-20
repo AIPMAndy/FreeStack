@@ -32,11 +32,11 @@ const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : use
 function readSsrViewAsPayload(): ViewAsBannerState {
   if (typeof document === 'undefined') return INACTIVE_VIEW_AS
   try {
-    const winPayload = (window as { __a7s_view_as__?: unknown }).__a7s_view_as__
+    const winPayload = (window as { __freestack_view_as__?: unknown }).__freestack_view_as__
     if (winPayload && typeof winPayload === 'object' && (winPayload as { active?: unknown }).active === true) {
       return winPayload as ViewAsBannerState
     }
-    const el = document.getElementById('__a7s_view_as__')
+    const el = document.getElementById('__freestack_view_as__')
     if (!el?.textContent) return INACTIVE_VIEW_AS
     const parsed = JSON.parse(el.textContent) as Partial<ViewAsBannerState>
     if (parsed?.active === true && typeof parsed.expiresAt === 'number') {
@@ -83,7 +83,7 @@ export function ViewAsBannerProvider({ children }: { readonly children: ReactNod
   bannerActiveRef.current = banner.active
   const queryClient = useQueryClient()
 
-  // Read SSR-injected <script id="__a7s_view_as__"> synchronously before first paint (0 FOUC, 0 hydration mismatch).
+  // Read SSR-injected <script id="__freestack_view_as__"> synchronously before first paint (0 FOUC, 0 hydration mismatch).
   useIsoLayoutEffect(() => {
     if (officialDemo || testProtection) return
     const initial = readSsrViewAsPayload()

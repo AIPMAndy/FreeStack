@@ -2,10 +2,10 @@
 /**
  * Zero-dependency multi-site CLI and local stdio MCP bridge for the FreeStack Site Admin Control Plane.
  * Security invariants:
- * - Credentials stored only in 0600 file inside 0700 directory (`~/.a7s-builder/admin-sites.json`).
+ * - Credentials stored only in 0600 file inside 0700 directory (`~/.freestack/admin-sites.json`).
  * - Keys are accepted strictly from stdin (never CLI flags) and verified live before persistence.
  * - Enforces HTTPS (loopback HTTP allowed only for local dev) and `redirect: 'error'` to prevent Bearer leaks.
- * - Redacts any `a7s_adm_*` token before printing diagnostics.
+ * - Redacts any `fs_adm_*` token before printing diagnostics.
  */
 import { randomBytes, randomUUID } from 'node:crypto'
 import { chmod, lstat, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
@@ -14,7 +14,7 @@ import { dirname, join } from 'node:path'
 import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 
-const KEY_PATTERN = /^a7s_adm_[A-Za-z0-9_-]{43}$/
+const KEY_PATTERN = /^fs_adm_[A-Za-z0-9_-]{43}$/
 const SLUG_PATTERN = /^[a-z0-9][a-z0-9_-]{0,63}$/
 const FORBIDDEN_SLUGS = new Set(['constructor', 'prototype', '__proto__', 'tostring', 'valueof', 'hasownproperty'])
 const IDEMPOTENCY_PATTERN = /^[A-Za-z0-9_.:-]{8,128}$/
@@ -30,14 +30,15 @@ export function assertValidSlug(rawSlug) {
 }
 
 export function redactSecrets(text) {
-  return String(text ?? '').replace(/a7s_adm_[A-Za-z0-9_-]+/g, 'a7s_adm_[REDACTED]')
+  return String(text ?? '').replace(/fs_adm_[A-Za-z0-9_-]+/g, 'fs_adm_[REDACTED]')
 }
 
 export function defaultStorePath(env = process.env) {
-  if (typeof env.A7S_ADMIN_STORE === 'string' && env.A7S_ADMIN_STORE.trim()) {
-    return env.A7S_ADMIN_STORE.trim()
+  const override = env.FREESTACK_ADMIN_STORE ?? env.A7S_ADMIN_STORE
+  if (typeof override === 'string' && override.trim()) {
+    return override.trim()
   }
-  return join(homedir(), '.a7s-builder', 'admin-sites.json')
+  return join(homedir(), '.freestack', 'admin-sites.json')
 }
 
 export function assertSafeOrigin(rawOrigin) {
@@ -145,7 +146,7 @@ export async function addSiteFromKey({ slug, origin, rawKey, storePath = default
   const safeOrigin = assertSafeOrigin(origin)
   const key = String(rawKey ?? '').trim()
   if (!KEY_PATTERN.test(key)) {
-    throw new Error('Admin Agent key must match a7s_adm_<43-char base64url>.')
+    throw new Error('Admin Agent key must match fs_adm_<43-char base64url>.')
   }
 
   // Verify live against /api/owner/agent/operations before persisting.

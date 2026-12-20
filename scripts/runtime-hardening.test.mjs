@@ -144,7 +144,7 @@ test('marketing module generates cleanly, supports brief inference, and preserve
   // Minimal site -> customize homepage -> incremental --add marketing
   create(target, '--modules', 'image')
   const starterMeta = JSON.parse(await readFile(join(target, 'starter.json'), 'utf8'))
-  assert.equal(starterMeta.generator, 'a7s-builder')
+  assert.equal(starterMeta.generator, 'freestack')
   assert.ok(existsSync(join(target, '.github/workflows/ci.yml')))
   assert.ok(existsSync(join(target, 'biome.json')))
   assert.ok(existsSync(join(target, '.dev.vars.example')))
@@ -257,7 +257,7 @@ test('sandbox module generates cleanly, supports brief inference, preserves cust
   assert.equal(JSON.parse(create(target, '--add', 'sandbox')).written, 0)
 })
 
-test('generator silently supports upgrading legacy a7s-starter projects while emitting a7s-builder for new ones', async t => {
+test('generator silently supports upgrading legacy a7s-builder/a7s-starter projects while emitting freestack for new ones', async t => {
   const dir = await fixture(t)
   const legacy = join(dir, 'legacy')
   create(legacy, '--modules', 'image')

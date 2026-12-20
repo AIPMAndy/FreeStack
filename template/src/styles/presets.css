@@ -2229,9 +2229,9 @@
   --sidebar-accent-foreground: #1D1C1A;
   --sidebar-border: rgba(29, 28, 26, 0.11);
 
-  --a7s-seal: #8F2429;
-  --a7s-seal-text: #8F2429;
-  --a7s-seal-soft: rgba(143, 36, 41, 0.07);
+  --fs-seal: #8F2429;
+  --fs-seal-text: #8F2429;
+  --fs-seal-soft: rgba(143, 36, 41, 0.07);
 
   --radius: 12px;
   --radius-lg-surface: 18px;
@@ -2287,9 +2287,9 @@
     --sidebar-accent-foreground: #F2EFE9;
     --sidebar-border: rgba(242, 239, 233, 0.12);
 
-    --a7s-seal: #C94A4E;
-    --a7s-seal-text: #E3787B;
-    --a7s-seal-soft: rgba(201, 74, 78, 0.14);
+    --fs-seal: #C94A4E;
+    --fs-seal-text: #E3787B;
+    --fs-seal-soft: rgba(201, 74, 78, 0.14);
 
     --shadow-surface: 0 16px 40px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.28);
     --shadow-subtle: 0 3px 14px rgba(0, 0, 0, 0.28);
@@ -2330,11 +2330,156 @@
   --sidebar-accent-foreground: #F2EFE9;
   --sidebar-border: rgba(242, 239, 233, 0.12);
 
-  --a7s-seal: #C94A4E;
-  --a7s-seal-text: #E3787B;
-  --a7s-seal-soft: rgba(201, 74, 78, 0.14);
+  --fs-seal: #C94A4E;
+  --fs-seal-text: #E3787B;
+  --fs-seal-soft: rgba(201, 74, 78, 0.14);
 
   --shadow-surface: 0 16px 40px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-subtle: 0 3px 14px rgba(0, 0, 0, 0.28);
+  --card-shadow: var(--shadow-surface);
+  --button-primary-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --hero-accent-bg: none;
+}
+
+/* ============================================================================
+   12. freestack — FreeStack Jade Ink (#F5F7F4 / #0E5A4A) — FreeStack signature default
+   ============================================================================ */
+:root[data-preset="freestack"] {
+  --background: #F5F7F4;
+  --foreground: #12201B;
+  --card: #FFFFFF;
+  --card-foreground: #12201B;
+  --popover: #FFFFFF;
+  --popover-foreground: #12201B;
+
+  --primary: #0E5A4A;
+  --primary-foreground: #FFFFFF;
+  --primary-hover: #0B483C;
+
+  --secondary: #E8EFEA;
+  --secondary-foreground: #12201B;
+  --muted: #E8EFEA;
+  --muted-foreground: #4D6258;
+  --accent: rgba(14, 90, 74, 0.08);
+  --accent-foreground: #12201B;
+
+  --border: rgba(18, 32, 27, 0.12);
+  --border-strong: rgba(18, 32, 27, 0.26);
+  --input: rgba(18, 32, 27, 0.16);
+  --ring: #0E5A4A;
+
+  --sidebar: #ECF1ED;
+  --sidebar-foreground: #12201B;
+  --sidebar-accent: #FFFFFF;
+  --sidebar-accent-foreground: #12201B;
+  --sidebar-border: rgba(18, 32, 27, 0.12);
+
+  --fs-seal: #B45309;
+  --fs-seal-text: #92400E;
+  --fs-seal-soft: rgba(180, 83, 9, 0.10);
+
+  --radius: 10px;
+  --radius-lg-surface: 16px;
+  --radius-button: 8px;
+  --radius-card: 12px;
+  --radius-input: 10px;
+  --radius-badge: 9999px;
+  --radius-pill: 9999px;
+  --heading-weight: 600;
+  --heading-tracking: -0.02em;
+  --heading-line-height: 1.15;
+  --body-weight: 400;
+  --card-border-width: 1px;
+  --card-border-color: var(--border);
+  --density-scale: 1;
+  --font-display-stack: Inter, "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --shadow-surface: 0 10px 28px rgba(18, 32, 27, 0.07), 0 1px 3px rgba(18, 32, 27, 0.05);
+  --shadow-subtle: 0 2px 10px rgba(18, 32, 27, 0.05), 0 1px 2px rgba(18, 32, 27, 0.03);
+  --card-shadow: var(--shadow-surface);
+  --button-primary-shadow: 0 1px 3px rgba(14, 90, 74, 0.22);
+  --hero-accent-bg: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-preset="freestack"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --background: #0B1411;
+    --foreground: #E8F1EC;
+    --card: #121E19;
+    --card-foreground: #E8F1EC;
+    --popover: #121E19;
+    --popover-foreground: #E8F1EC;
+
+    --primary: #5ED3B3;
+    --primary-foreground: #07130F;
+    --primary-hover: #7BE2C5;
+
+    --secondary: #18261F;
+    --secondary-foreground: #E8F1EC;
+    --muted: #18261F;
+    --muted-foreground: #9DB2A7;
+    --accent: rgba(232, 241, 236, 0.07);
+    --accent-foreground: #E8F1EC;
+
+    --border: rgba(232, 241, 236, 0.12);
+    --border-strong: rgba(232, 241, 236, 0.28);
+    --input: rgba(232, 241, 236, 0.16);
+    --ring: #5ED3B3;
+
+    --sidebar: #0F1A16;
+    --sidebar-foreground: #E8F1EC;
+    --sidebar-accent: #121E19;
+    --sidebar-accent-foreground: #E8F1EC;
+    --sidebar-border: rgba(232, 241, 236, 0.12);
+
+    --fs-seal: #D9A066;
+    --fs-seal-text: #EBC08F;
+    --fs-seal-soft: rgba(217, 160, 102, 0.14);
+
+    --shadow-surface: 0 16px 38px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.28);
+    --shadow-subtle: 0 3px 14px rgba(0, 0, 0, 0.28);
+    --card-shadow: var(--shadow-surface);
+    --button-primary-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --hero-accent-bg: none;
+  }
+}
+
+:root[data-preset="freestack"][data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0B1411;
+  --foreground: #E8F1EC;
+  --card: #121E19;
+  --card-foreground: #E8F1EC;
+  --popover: #121E19;
+  --popover-foreground: #E8F1EC;
+
+  --primary: #5ED3B3;
+  --primary-foreground: #07130F;
+  --primary-hover: #7BE2C5;
+
+  --secondary: #18261F;
+  --secondary-foreground: #E8F1EC;
+  --muted: #18261F;
+  --muted-foreground: #9DB2A7;
+  --accent: rgba(232, 241, 236, 0.07);
+  --accent-foreground: #E8F1EC;
+
+  --border: rgba(232, 241, 236, 0.12);
+  --border-strong: rgba(232, 241, 236, 0.28);
+  --input: rgba(232, 241, 236, 0.16);
+  --ring: #5ED3B3;
+
+  --sidebar: #0F1A16;
+  --sidebar-foreground: #E8F1EC;
+  --sidebar-accent: #121E19;
+  --sidebar-accent-foreground: #E8F1EC;
+  --sidebar-border: rgba(232, 241, 236, 0.12);
+
+  --fs-seal: #D9A066;
+  --fs-seal-text: #EBC08F;
+  --fs-seal-soft: rgba(217, 160, 102, 0.14);
+
+  --shadow-surface: 0 16px 38px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.28);
   --shadow-subtle: 0 3px 14px rgba(0, 0, 0, 0.28);
   --card-shadow: var(--shadow-surface);
   --button-primary-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);

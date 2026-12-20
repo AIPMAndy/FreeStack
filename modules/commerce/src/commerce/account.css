@@ -6,7 +6,7 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.6rem 0.9rem;
-  color: var(--muted-foreground, var(--a7s-ink-muted, #5C5852));
+  color: var(--muted-foreground, var(--fs-ink-muted, #5C5852));
   font-size: 14px;
   padding-inline: 8px;
   font-variant-numeric: tabular-nums;
@@ -17,13 +17,13 @@
   align-items: center;
   min-height: 40px;
   gap: 6px;
-  color: var(--foreground, var(--a7s-ink, #1D1C1A));
+  color: var(--foreground, var(--fs-ink, #1D1C1A));
   font-weight: 540;
   text-decoration: none;
 }
 
 .starter-commerce-nav a:hover {
-  color: var(--primary-ink, var(--a7s-seal-text, #8F2429));
+  color: var(--primary-ink, var(--fs-seal-text, #8F2429));
   text-decoration: underline;
   text-underline-offset: 4px;
 }

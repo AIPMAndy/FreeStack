@@ -4,7 +4,7 @@
   "testProtection": false,
   "publicAgentGuide": false,
   "theme": {
-    "preset": "vercel",
+    "preset": "freestack",
     "mode": "system"
   },
   "seo": {

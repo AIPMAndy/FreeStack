@@ -161,12 +161,12 @@ function AdminUpdatesPage() {
                 {zh ? (
                   <>
                     <strong>推荐使用 AI 交互升级：</strong>在本地代码助手中直接调用内置的{' '}
-                    <code className="font-mono text-foreground">upgrade-a7s</code> Skill，自动完成三方合并、迁移核验与安全扫描。
+                    <code className="font-mono text-foreground">upgrade-freestack</code> Skill，自动完成三方合并、迁移核验与安全扫描。
                   </>
                 ) : (
                   <>
                     <strong>Agent-assisted upgrade:</strong> Invoke the bundled{' '}
-                    <code className="font-mono text-foreground">upgrade-a7s</code> skill in your local coding agent for guided three-way merges and preflight verification.
+                    <code className="font-mono text-foreground">upgrade-freestack</code> skill in your local coding agent for guided three-way merges and preflight verification.
                   </>
                 )}
               </span>

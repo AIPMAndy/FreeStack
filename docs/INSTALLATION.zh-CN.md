@@ -37,8 +37,8 @@
 ### 1. 克隆开源仓库
 
 ```sh
-git clone --depth 1 --branch main https://github.com/AIPMAndy/FreeStack.git a7s-builder
-cd a7s-builder
+git clone --depth 1 --branch main https://github.com/AIPMAndy/FreeStack.git freestack
+cd freestack
 git rev-parse HEAD
 ```
 
@@ -76,10 +76,10 @@ pnpm dev
 
 ### 第 1 层：增量追加物理模块
 
-回到 `a7s-builder` 目录，指向原目标目录执行 `--add`。**你已定制的首页 `src/routes/index.tsx` 会被自动完整保留。**
+回到 `freestack` 目录，指向原目标目录执行 `--add`。**你已定制的首页 `src/routes/index.tsx` 会被自动完整保留。**
 
 ```sh
-cd /path/to/a7s-builder
+cd /path/to/freestack
 pnpm create:starter --target ../my-product --add marketing,credit-packs --plan
 pnpm create:starter --target ../my-product --add marketing,credit-packs
 cd ../my-product

@@ -279,7 +279,7 @@ test('starter updates check sends zero domain/cookies, caches 1h, and degrades g
   assert.equal(first.upToDate, false)
   assert.equal(first.latestVersion, '9.9.9')
   assert.equal(first.cached, false)
-  assert.equal(capturedHeaders['User-Agent'], 'a7s-builder-updates')
+  assert.equal(capturedHeaders['User-Agent'], 'freestack-updates')
   assert.equal(first.planCommand, first.upgradeCommand)
   assert.match(first.planCommand, /mkdtempSync/)
 

@@ -24,7 +24,7 @@ import {
  * Strictly zero-DOM in production builds (unless `site.config.json` sets `theme.previewDock: true`)
  * and permanently disabled for `officialDemo: true`.
  */
-const DOCK_COLLAPSED_STORAGE_KEY = 'a7s.theme.dock.collapsed'
+const DOCK_COLLAPSED_STORAGE_KEY = 'freestack.theme.dock.collapsed'
 
 export function ThemePreviewDock() {
   const enabled = !officialDemo && (import.meta.env.DEV || siteTheme.previewDock === true)

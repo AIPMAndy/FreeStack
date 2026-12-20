@@ -96,7 +96,7 @@ dashboard. Site creation and funnel saving need separate grants and plan slots.
 
 Preview the sample first. The local owner settings are available through the
 A7s Analytics link in the developer preview. The module defaults to collection off. To
-prepare an isolated deployment from the `a7s-builder` checkout, select `--add a7s`
+prepare an isolated deployment from the `freestack` checkout, select `--add a7s`
 if the project omitted the module, then run:
 
 ```sh

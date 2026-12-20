@@ -239,7 +239,7 @@ test('admin HTML rejects admin_agent principals and /api/events/track enforces r
 
   const env = { ...environment(), DEMO_MODE: 'false', RATE_LIMIT_MEDIA_API_MAX: '1', RATE_LIMIT_MEDIA_API_WINDOW: '60' }
   const htmlRes = await worker.fetch(
-    new Request('https://' + host + '/admin', { headers: { Authorization: 'Bearer a7s_adm_bot1' } }),
+    new Request('https://' + host + '/admin', { headers: { Authorization: 'Bearer fs_adm_bot1' } }),
     env,
   )
   assert.equal(htmlRes.status, 403)

@@ -157,29 +157,29 @@
   --font-display-stack: Geist, Inter, "SF Pro Display", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Microsoft YaHei", sans-serif;
   --font-mono-stack: "Geist Mono", "SF Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* Backward-compatible --a7s-* token aliases mapped to semantic tokens */
-  --a7s-paper: var(--background);
-  --a7s-vellum: var(--sidebar);
-  --a7s-surface: var(--card);
-  --a7s-ink: var(--foreground);
-  --a7s-ink-muted: var(--muted-foreground);
-  --a7s-hairline: var(--border);
-  --a7s-hairline-strong: var(--border-strong);
-  --a7s-wash: var(--accent);
-  --a7s-seal: var(--ring);
-  --a7s-seal-text: var(--primary-ink);
-  --a7s-seal-soft: color-mix(in oklch, var(--primary) 10%, transparent);
-  --a7s-danger: var(--destructive);
-  --a7s-danger-text: var(--destructive);
-  --a7s-ink-hover: color-mix(in oklch, var(--foreground) 86%, var(--background));
-  --a7s-on-ink: var(--background);
-  --a7s-corner: var(--radius-input);
-  --a7s-corner-lg: var(--radius-card);
-  --a7s-shadow: var(--card-shadow);
-  --a7s-shadow-sm: var(--shadow-subtle);
-  --a7s-serif: var(--font-display-stack);
-  --a7s-sans: var(--font-sans-stack);
-  --a7s-mono: var(--font-mono-stack);
+  /* FreeStack shortcut tokens mapped to the core semantic tokens */
+  --fs-paper: var(--background);
+  --fs-vellum: var(--sidebar);
+  --fs-surface: var(--card);
+  --fs-ink: var(--foreground);
+  --fs-ink-muted: var(--muted-foreground);
+  --fs-hairline: var(--border);
+  --fs-hairline-strong: var(--border-strong);
+  --fs-wash: var(--accent);
+  --fs-seal: var(--ring);
+  --fs-seal-text: var(--primary-ink);
+  --fs-seal-soft: color-mix(in oklch, var(--primary) 10%, transparent);
+  --fs-danger: var(--destructive);
+  --fs-danger-text: var(--destructive);
+  --fs-ink-hover: color-mix(in oklch, var(--foreground) 86%, var(--background));
+  --fs-on-ink: var(--background);
+  --fs-corner: var(--radius-input);
+  --fs-corner-lg: var(--radius-card);
+  --fs-shadow: var(--card-shadow);
+  --fs-shadow-sm: var(--shadow-subtle);
+  --fs-serif: var(--font-display-stack);
+  --fs-sans: var(--font-sans-stack);
+  --fs-mono: var(--font-mono-stack);
 }
 
 @media (prefers-color-scheme: dark) {

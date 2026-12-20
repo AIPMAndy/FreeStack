@@ -46,14 +46,14 @@ test('all 38 built-in RBAC permission codes including * wildcard have Chinese ti
 })
 
 test('admin boot locale priority, cookie reading, and shared status/timeline translations', () => {
-  assert.equal(readCookieValue('a=1; a7s_admin_locale=zh; b=2', 'a7s_admin_locale'), 'zh')
+  assert.equal(readCookieValue('a=1; freestack_admin_locale=zh; b=2', 'freestack_admin_locale'), 'zh')
   assert.equal(
-    resolveAdminBootLocale({ search: '?lang=en', cookieHeader: 'a7s_admin_locale=zh', defaultLocale: 'zh', acceptLanguage: 'zh-CN' }),
+    resolveAdminBootLocale({ search: '?lang=en', cookieHeader: 'freestack_admin_locale=zh', defaultLocale: 'zh', acceptLanguage: 'zh-CN' }),
     'en',
     'query ?lang beats cookie and site default',
   )
   assert.equal(
-    resolveAdminBootLocale({ cookieHeader: 'a7s_admin_locale=zh', defaultLocale: 'en', acceptLanguage: 'en-US' }),
+    resolveAdminBootLocale({ cookieHeader: 'freestack_admin_locale=zh', defaultLocale: 'en', acceptLanguage: 'en-US' }),
     'zh',
     'cookie beats site default',
   )

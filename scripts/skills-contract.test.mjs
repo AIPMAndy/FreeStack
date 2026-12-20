@@ -21,15 +21,15 @@ const scanScript = join(agentsSkillsDir, 'security-scan', 'scripts', 'scan.mjs')
 const createScript = join(repoRoot, 'scripts', 'create.mjs')
 
 const EXPECTED_SKILLS = [
-  'a7s-site-admin',
   'add-feature',
   'deploy-cf',
   'design-theme',
+  'freestack-site-admin',
   'generate-asset',
   'growth-loop',
   'launch-audit',
   'security-scan',
-  'upgrade-a7s',
+  'upgrade-freestack',
 ]
 
 async function walkEntries(dir, prefix = '', acc = []) {
@@ -118,9 +118,9 @@ test('template .agents/skills and .claude/skills maintain exact 1:1 parity with 
 
   // Verify synced non-pointer admin-client copy matches the served control-plane asset byte-for-byte.
   const servedClient = await readFile(join(templateDir, 'src', 'admin', 'control-plane', 'skill-assets', 'admin-client.mjs'), 'utf8')
-  const skillClient = await readFile(join(agentsSkillsDir, 'a7s-site-admin', 'scripts', 'admin-client.mjs'), 'utf8')
+  const skillClient = await readFile(join(agentsSkillsDir, 'freestack-site-admin', 'scripts', 'admin-client.mjs'), 'utf8')
   assert.equal(skillClient, servedClient)
-  const claudeAdminStub = await readFile(join(claudeSkillsDir, 'a7s-site-admin', 'SKILL.md'), 'utf8')
+  const claudeAdminStub = await readFile(join(claudeSkillsDir, 'freestack-site-admin', 'SKILL.md'), 'utf8')
   assert.equal(claudeAdminStub.trimEnd().split('\n').length, 7)
 
   // Verify create.mjs distributes both .agents/skills and .claude/skills into generated projects
@@ -162,7 +162,7 @@ test('security-scan/scripts/scan.mjs passes clean generated project and flags HI
     [
       `export const k = "${'sk_live_' + '1234567890abcdef1234'}";`,
       `export const s = "${'a7s_sk_' + 'abcdef1234567890'}";`,
-      `export const adm = "${'a7s_adm_' + 'abcdefghijklmnopqrstuvwxyz0123456789'}";`,
+      `export const adm = "${'fs_adm_' + 'abcdefghijklmnopqrstuvwxyz0123456789'}";`,
       'export async function badTx(db: any) { return db.transaction(() => {}) }',
       'export const badHtml = { dangerouslySetInnerHTML: { __html: "<b>x</b>" } };',
     ].join('\n') + '\n',
@@ -200,14 +200,14 @@ test('upgrade:starter --plan classifies autoUpgrade / userOwned / needsAgentMerg
   const serverOrig = await readFile(join(dir, 'src', 'server.ts'), 'utf8')
   await writeFile(join(dir, 'src', 'server.ts'), '// custom header comment\n' + serverOrig)
   // Remove one new skill file so it appears in autoUpgrade
-  await rm(join(dir, '.agents', 'skills', 'upgrade-a7s', 'SKILL.md'))
+  await rm(join(dir, '.agents', 'skills', 'upgrade-freestack', 'SKILL.md'))
 
   const plan = await planStarterUpgrade({ target: dir, repoRoot })
   assert.equal(plan.fromVersion, '1.0.9')
   assert.ok(plan.userOwned.includes('src/routes/index.tsx'))
   assert.ok(plan.userOwned.includes('site.config.json'))
   assert.ok(plan.needsAgentMerge.includes('src/server.ts'))
-  assert.ok(plan.autoUpgrade.includes('.agents/skills/upgrade-a7s/SKILL.md'))
+  assert.ok(plan.autoUpgrade.includes('.agents/skills/upgrade-freestack/SKILL.md'))
   assert.equal(plan.conflicts.length, 0)
   assert.ok(plan.upgradingEntries.some(e => e.version === '1.1.0'))
   assert.ok(plan.upgradingEntries.some(e => e.version === '1.1.3'))

@@ -176,8 +176,8 @@ test('i18n key-value modules preserve all 8 locales with 54 keys and type-safe i
 })
 
 test('admin/auth aligns localhost derived cookie prefix with commerce/cookie-name and authenticates custom-named projects', async () => {
-  const prevName = (globalThis as { __A7S_STARTER_NAME__?: string }).__A7S_STARTER_NAME__
-  ;(globalThis as { __A7S_STARTER_NAME__?: string }).__A7S_STARTER_NAME__ = 'acme-craft'
+  const prevName = (globalThis as { __FREESTACK_STARTER_NAME__?: string }).__FREESTACK_STARTER_NAME__
+  ;(globalThis as { __FREESTACK_STARTER_NAME__?: string }).__FREESTACK_STARTER_NAME__ = 'acme-craft'
   try {
     const localOrigin = 'http://localhost:3000'
     const localUrl = new URL(localOrigin)
@@ -206,8 +206,8 @@ test('admin/auth aligns localhost derived cookie prefix with commerce/cookie-nam
     assert.equal(principal.kind, 'human_rbac')
     assert.equal(principal.userId, context.userId)
   } finally {
-    if (prevName === undefined) delete (globalThis as { __A7S_STARTER_NAME__?: string }).__A7S_STARTER_NAME__
-    else (globalThis as { __A7S_STARTER_NAME__?: string }).__A7S_STARTER_NAME__ = prevName
+    if (prevName === undefined) delete (globalThis as { __FREESTACK_STARTER_NAME__?: string }).__FREESTACK_STARTER_NAME__
+    else (globalThis as { __FREESTACK_STARTER_NAME__?: string }).__FREESTACK_STARTER_NAME__ = prevName
   }
 })
 

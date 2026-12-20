@@ -1,7 +1,7 @@
 const textEncoder = new TextEncoder()
 
-export const ADMIN_AGENT_KEY_PREFIX = 'a7s_adm_'
-export const ADMIN_AGENT_KEY_PATTERN = /^a7s_adm_[A-Za-z0-9_-]{43}$/
+export const ADMIN_AGENT_KEY_PREFIX = 'fs_adm_'
+export const ADMIN_AGENT_KEY_PATTERN = /^fs_adm_[A-Za-z0-9_-]{43}$/
 export const IDEMPOTENCY_KEY_PATTERN = /^[A-Za-z0-9_.:-]{8,128}$/
 
 function toHex(bytes: Uint8Array): string {
@@ -103,5 +103,5 @@ export async function computeExecutionId(
 }
 
 export function redactAdminSecrets(input: string): string {
-  return input.replace(/a7s_adm_[A-Za-z0-9_-]+/g, 'a7s_adm_[REDACTED]')
+  return input.replace(/fs_adm_[A-Za-z0-9_-]+/g, 'fs_adm_[REDACTED]')
 }

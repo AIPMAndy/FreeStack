@@ -1,5 +1,5 @@
 ---
-name: upgrade-a7s
+name: upgrade-freestack
 description: Plan and apply upstream FreeStack template upgrades cleanly using starter.json version metadata, pnpm upgrade:starter --plan, structured UPGRADING.md entries, and full verification gates.
 ---
 
@@ -18,7 +18,7 @@ Use this skill when bringing an existing generated project up to a newer release
 
 ## 2. Generate the Upgrade Plan
 
-From your up-to-date local `a7s-builder` checkout, run the non-destructive planner pointing at this project directory:
+From your up-to-date local `freestack` checkout, run the non-destructive planner pointing at this project directory:
 
 ```sh
 pnpm upgrade:starter --target /path/to/this-project --plan
@@ -36,7 +36,7 @@ Apply `starterMetaPatch` (`starter.json` and `src/starter-meta.ts` target `versi
 
 ## 3. Apply `UPGRADING.md` Entries in Version Order
 
-Read every entry in `a7s-builder/UPGRADING.md` strictly greater than `starter.json.version` up to the target version, executing them from oldest to newest:
+Read every entry in `freestack/UPGRADING.md` strictly greater than `starter.json.version` up to the target version, executing them from oldest to newest:
 - Follow every **`Action required`** step and keep **`Files that move together`** synchronized.
 - Update `starter.json` and `src/starter-meta.ts` only after all steps and merges for the target version are complete.
 
