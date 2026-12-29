@@ -97,3 +97,7 @@ Check that `conflicts` in the `--plan` output is empty before generating. Full s
 - Third-party fonts, icons, dependencies, and sample assets: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 - FreeStack is an unofficial community fork, not affiliated with or endorsed by A7s AI.
 - Questions, ideas, and feature wishes: [GitHub Issues](https://github.com/AIPMAndy/FreeStack/issues).
+
+---
+
+微信：`AIPMAndy` · 公司官网：[www.a6no1.cn](https://www.a6no1.cn/) · 个人官网：[metaver.vip](https://metaver.vip/)
